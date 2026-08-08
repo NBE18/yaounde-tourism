@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yaoundé Explorer — Cameroon Tourism</title>
+<meta name="description" content="Discover the best of Yaoundé, Cameroon: hotels, restaurants, supermarkets, attractions, markets and more — with one-tap directions.">
+<meta name="theme-color" id="themeColorMeta" content="#faf6ee">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230d4a34%22/><path d=%22M14 46h36M18 46V28a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v18M26 26h4m-4 8h4m4-8h4m-4 8h4%22 stroke=%22%23ffdfa6%22 stroke-width=%223.5%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+<script>
+/* apply the saved theme before first paint to avoid a flash */
+(function(){try{var s=localStorage.getItem('yde_theme');var t=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* ══════════════ TOKENS ══════════════ */
+:root{
+  --green-950:#05231a; --green-900:#083728; --green-800:#0d4a34; --green-700:#12603f;
+  --green-600:#1a7a57; --green-100:#d9efe3; --green-50:#eef7f1;
+  --amber:#f2a52b; --amber-deep:#d97f0e; --amber-soft:#ffdfa6;
+  --red:#ce3b2e; --yellow:#f7d33c;
+  --cream:#faf6ee; --sand:#efe6d5; --sand-2:#e4d7bf;
+  --ink:#1c2b26; --muted:#5d6d65; --faint:#8a988f;
+  --white:#ffffff;
+  --font-display:'Fraunces',serif;
+  --font-body:'Outfit',sans-serif;
+  --font-mono:'DM Mono',monospace;
+  --r-sm:10px; --r-md:16px; --r-lg:22px;
+  --shadow-sm:0 1px 2px rgba(28,43,38,.06),0 4px 12px rgba(28,43,38,.06);
+  --shadow-md:0 6px 18px rgba(28,43,38,.10),0 2px 6px rgba(28,43,38,.06);
+  --shadow-lg:0 24px 60px -12px rgba(8,55,40,.35);
+  --cat-hotel:#1d4ed8; --cat-restaurant:#ea580c; --cat-supermarket:#16a34a;
+  --cat-attraction:#7c3aed; --cat-shopping:#db2777; --cat-nightlife:#0d9488;
+}
+
+/* ══════════════ DARK THEME ══════════════ */
+html{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"]{
+  --green-600:#2fa57c; --green-700:#1e8a62; --green-800:#12603f;
+  --green-50:rgba(26,122,87,.16); --green-100:rgba(26,122,87,.32);
+  --amber:#f5b344; --amber-deep:#e08a1c; --amber-soft:#f5c878;
+  --red:#e2554a; --yellow:#f2d34d;
+  --cream:#0b120f; --sand:#121b17; --sand-2:#24352d;
+  --ink:#e7f0ea; --muted:#9db2a7; --faint:#677d71;
+  --white:#101915;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.35);
+  --shadow-md:0 6px 18px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35);
+  --shadow-lg:0 24px 60px -12px rgba(0,0,0,.7);
+}
+html[data-theme="dark"] nav{background:rgba(11,18,15,.88);border-bottom-color:rgba(255,255,255,.07)}
+html[data-theme="dark"] .lang-btn,html[data-theme="dark"] .tool-btn,html[data-theme="dark"] .search-input,
+html[data-theme="dark"] .burger,html[data-theme="dark"] .theme-btn,html[data-theme="dark"] .btn-clear{background:var(--white)}
+html[data-theme="dark"] select.tool-btn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239db2a7' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+html[data-theme="dark"] .search-input::placeholder{color:var(--faint)}
+html[data-theme="dark"] .nav-links a:hover{background:rgba(26,122,87,.22)}
+html[data-theme="dark"] .chip{background:var(--white)}
+html[data-theme="dark"] .count-badge,html[data-theme="dark"] .trip-stops{background:var(--sand)}
+html[data-theme="dark"] .tag{background:var(--sand);border-color:var(--sand-2)}
+html[data-theme="dark"] .trip-empty{background:rgba(255,255,255,.03)}
+html[data-theme="dark"] .tr-btn{background:var(--sand)}
+html[data-theme="dark"] .rating{color:#9fe8c8;background:rgba(26,122,87,.2)}
+html[data-theme="dark"] .fav-btn,html[data-theme="dark"] .trip-btn,html[data-theme="dark"] .cat-badge{background:rgba(16,25,21,.92)}
+html[data-theme="dark"] .user-dropdown{background:var(--white);border-color:var(--sand-2)}
+html[data-theme="dark"] .review-form,html[data-theme="dark"] .review-signin{background:var(--sand);border-color:var(--sand-2)}
+html[data-theme="dark"] .m-gmaps{background:var(--sand)}
+html[data-theme="dark"] .auth-tabs{background:var(--sand);border-color:var(--sand-2)}
+html[data-theme="dark"] .auth-field input{background:var(--white)}
+html[data-theme="dark"] .auth-switch a{color:var(--green-600)}
+html[data-theme="dark"] .modal-close,html[data-theme="dark"] .auth-close{background:var(--white)}
+html[data-theme="dark"] .pw-toggle{color:var(--muted)}
+html[data-theme="dark"] #yaoundeMap{background:#0c1512}
+html[data-theme="dark"] .map-legend{background:rgba(16,25,21,.92);border-color:var(--sand-2)}
+html[data-theme="dark"] .map-locate{background:var(--white);color:var(--green-600);border-color:var(--sand-2)}
+html[data-theme="dark"] .leaflet-popup-content-wrapper,
+html[data-theme="dark"] .leaflet-popup-tip{background:#121b17;color:var(--ink)}
+html[data-theme="dark"] .leaflet-popup-content-wrapper .pp-meta{color:var(--muted)}
+html[data-theme="dark"] .leaflet-bar a{background:#101915;color:var(--ink);border-bottom-color:var(--sand-2)}
+html[data-theme="dark"] .leaflet-bar a:hover{background:#1a2721}
+html[data-theme="dark"] .leaflet-container{background:#0c1512}
+
+/* ══════════════ INLINE ICON SIZING (no emojis) ══════════════ */
+.bl-logo{color:#fff}
+.bl-logo svg{width:54px;height:54px}
+.burger svg{width:18px;height:18px}
+.theme-btn svg{width:16px;height:16px}
+.cover-emoji{color:rgba(255,255,255,.95)}
+.cover-emoji svg{width:56px;height:56px}
+.modal-cover .cover-emoji svg{width:76px;height:76px}
+.fav-btn svg{width:16px;height:16px}
+.fav-btn{color:var(--ink)}
+.fav-btn.saved{color:#fff}
+.trip-btn svg{width:15px;height:15px}
+.trip-btn{color:var(--ink)}
+.trip-btn.added{color:#fff}
+.tr-emoji svg{width:21px;height:21px}
+.tr-emoji{color:var(--green-700)}
+html[data-theme="dark"] .tr-emoji{color:var(--green-600)}
+.pin svg{width:17px;height:17px}
+.pin{color:#fff}
+.chip svg{width:14px;height:14px}
+.chip svg{vertical-align:-2px}
+.about-card .ic svg{width:24px;height:24px}
+.ab-emoji svg{width:44px;height:44px}
+.ab-emoji{color:var(--amber-soft)}
+.empty-state .big svg{width:52px;height:52px}
+.empty-state .big{color:var(--faint)}
+.pw-toggle svg{width:17px;height:17px}
+.footer-grid a svg{width:13px;height:13px;vertical-align:-2px;margin-right:5px}
+.btn-hero svg{width:17px;height:17px}
+.nav-cta svg{width:15px;height:15px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%}
+::selection{background:var(--amber);color:var(--green-950)}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+/* ══════════════ BOOT LOADER ══════════════ */
+#bootLoader{
+  position:fixed;inset:0;z-index:3000;background:linear-gradient(160deg,var(--green-950),var(--green-800));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;transition:opacity .5s;
+}
+#bootLoader.hidden{opacity:0;pointer-events:none}
+#bootLoader .bl-logo{font-size:52px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#bootLoader .bl-text{font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.bl-spinner{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--amber);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-error{
+  position:fixed;top:0;left:0;right:0;z-index:4000;background:var(--red);color:#fff;padding:18px 24px;text-align:center;
+  font-size:14.5px;box-shadow:var(--shadow-lg);display:none;
+}
+.load-error code{background:rgba(255,255,255,.2);padding:2px 8px;border-radius:6px;font-family:var(--font-mono);font-size:12.5px}
+
+/* ══════════════ NAV ══════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px clamp(14px,4vw,48px);
+  background:rgba(250,246,238,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(28,43,38,.08);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:var(--shadow-md)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.brand-mark{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--green-800),var(--green-600));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 4px 10px rgba(8,55,40,.35);
+}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+.brand-name em{font-style:italic;color:var(--green-700)}
+.brand-tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flag-bar{display:inline-flex;gap:3px;margin-left:2px;vertical-align:2px}
+.flag-bar i{width:7px;height:12px;border-radius:2px;display:inline-block}
+.flag-bar i:nth-child(1){background:var(--green-600)}
+.flag-bar i:nth-child(2){background:var(--red)}
+.flag-bar i:nth-child(3){background:var(--yellow)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);
+  padding:8px 13px;border-radius:999px;transition:all .2s;
+}
+.nav-links a:hover{color:var(--green-800);background:rgba(18,96,63,.08)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-btn{
+  display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1.5px solid var(--sand-2);
+  color:var(--ink);font-weight:700;font-size:12.5px;padding:8px 13px;border-radius:999px;transition:all .2s;white-space:nowrap;
+}
+.lang-btn:hover{border-color:var(--green-600);color:var(--green-800);transform:translateY(-1px)}
+.theme-btn{
+  display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex-shrink:0;
+  background:var(--white);border:1.5px solid var(--sand-2);color:var(--ink);
+  border-radius:999px;transition:all .2s;
+}
+.theme-btn:hover{border-color:var(--green-600);color:var(--green-800);transform:translateY(-1px)}
+html[data-theme="dark"] .theme-btn:hover{color:var(--green-600)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  background:var(--green-800);color:#fff;font-weight:600;font-size:14px;
+  padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(8,55,40,.35);
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.nav-cta:hover{background:var(--green-700);transform:translateY(-1px);box-shadow:0 6px 18px rgba(8,55,40,.4)}
+.nav-cta svg{width:15px;height:15px}
+.auth-btn{background:var(--amber);color:var(--green-950);box-shadow:0 4px 14px rgba(242,165,43,.35)}
+.auth-btn:hover{background:var(--amber-soft);color:var(--green-950)}
+.user-chip{position:relative}
+.avatar{
+  width:40px;height:40px;border-radius:50%;border:2px solid var(--green-600);background:linear-gradient(135deg,var(--green-700),var(--green-600));
+  color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;transition:transform .2s,box-shadow .2s;
+}
+.avatar:hover{transform:scale(1.06);box-shadow:0 4px 12px rgba(8,55,40,.35)}
+.user-dropdown{
+  position:absolute;top:50px;right:0;z-index:950;min-width:230px;background:var(--white);border:1px solid var(--sand);
+  border-radius:14px;box-shadow:var(--shadow-lg);padding:8px;display:none;animation:ddIn .18s ease;
+}
+.user-dropdown.show{display:block}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.user-dropdown .ud-name{font-weight:700;font-size:14.5px;padding:8px 12px 2px}
+.user-dropdown .ud-email{font-size:12.5px;color:var(--muted);padding:0 12px 10px;border-bottom:1px solid var(--sand);margin-bottom:8px;word-break:break-all}
+.user-dropdown button{
+  width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:10px;
+  font-size:13.5px;font-weight:600;color:var(--red);transition:background .15s;
+}
+.user-dropdown button:hover{background:rgba(206,59,46,.08)}
+
+/* ══════════════ HERO ══════════════ */
+.hero{
+  position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:120px 24px 80px;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(242,165,43,.18),transparent 60%),
+    radial-gradient(700px 480px at -10% 110%,rgba(26,122,87,.4),transparent 60%),
+    linear-gradient(160deg,var(--green-950) 0%,var(--green-900) 45%,var(--green-800) 100%);
+}
+.hero-photo{position:absolute;inset:0;z-index:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero-photo .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,35,26,.62) 0%,rgba(5,35,26,.28) 42%,var(--green-950) 100%)}
+.hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:26px 26px;opacity:.5;
+}
+.hero-contour{position:absolute;inset:0;opacity:.13;pointer-events:none;z-index:1}
+.hero-inner{position:relative;z-index:2;max-width:960px;text-align:center;animation:heroIn 1s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);
+  font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber-soft);
+  background:rgba(242,165,43,.12);border:1px solid rgba(242,165,43,.35);
+  padding:8px 16px;border-radius:999px;margin-bottom:26px;
+}
+.hero-eyebrow .flag-bar i{width:9px;height:14px}
+.hero h1{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(2.6rem,6.5vw,4.8rem);line-height:1.04;letter-spacing:-.02em;
+  text-wrap:balance;margin-bottom:20px;
+}
+.hero h1 em{font-style:italic;background:linear-gradient(90deg,var(--amber-soft),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.2rem);color:rgba(255,255,255,.82);max-width:640px;margin:0 auto 34px;
+  font-weight:300;text-wrap:balance;
+}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:54px}
+.btn-hero{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:15px;
+  padding:15px 28px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.btn-hero.solid{background:linear-gradient(135deg,var(--amber),var(--amber-deep));color:var(--green-950);box-shadow:0 10px 26px rgba(242,165,43,.35)}
+.btn-hero.solid:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(242,165,43,.45)}
+.btn-hero.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn-hero.ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.hero-stats{display:flex;justify-content:center;gap:clamp(18px,5vw,64px);flex-wrap:wrap}
+.hstat{text-align:center}
+.hstat b{display:block;font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--amber)}
+.hstat span{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.hero-scroll{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;
+  color:rgba(255,255,255,.6);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-family:var(--font-mono);
+  display:flex;flex-direction:column;align-items:center;gap:8px;animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+.hero-scroll svg{width:18px;height:18px}
+
+/* ══════════════ SECTIONS ══════════════ */
+.section{padding:clamp(56px,8vw,96px) clamp(16px,4vw,48px);max-width:1280px;margin:0 auto}
+.section-head{margin-bottom:34px;max-width:680px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--green-600);font-weight:500;margin-bottom:10px}
+.section-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,4vw,2.9rem);letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+.section-head h2 em{font-style:italic;color:var(--green-700)}
+.section-head p{color:var(--muted);margin-top:12px;font-size:16px}
+
+/* chips */
+.chip-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--sand-2);
+  background:var(--white);color:var(--muted);font-weight:600;font-size:14px;
+  padding:10px 18px;border-radius:999px;transition:all .2s;
+}
+.chip:hover{border-color:var(--green-600);color:var(--green-800);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.chip.active{background:var(--green-800);border-color:var(--green-800);color:#fff;box-shadow:0 6px 16px rgba(8,55,40,.3)}
+.chip .cnt{font-family:var(--font-mono);font-size:11px;background:rgba(0,0,0,.07);padding:1px 8px;border-radius:999px}
+.chip.active .cnt{background:rgba(255,255,255,.2)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot-hotel{background:var(--cat-hotel)}.dot-restaurant{background:var(--cat-restaurant)}
+.dot-supermarket{background:var(--cat-supermarket)}.dot-attraction{background:var(--cat-attraction)}
+.dot-shopping{background:var(--cat-shopping)}.dot-nightlife{background:var(--cat-nightlife)}
+
+/* toolbar */
+.toolbar{display:flex;gap:12px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:230px}
+.search-wrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+.search-input{
+  width:100%;border:1.5px solid var(--sand-2);background:var(--white);color:var(--ink);
+  padding:13px 16px 13px 46px;border-radius:999px;font-family:var(--font-body);font-size:15px;
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.search-input:focus{border-color:var(--green-600);box-shadow:0 0 0 4px rgba(18,96,63,.12)}
+.tool-btn{
+  display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--sand-2);background:var(--white);
+  color:var(--ink);font-weight:600;font-size:14px;padding:12px 18px;border-radius:999px;transition:all .2s;
+}
+.tool-btn:hover{border-color:var(--green-600);color:var(--green-800);transform:translateY(-1px)}
+.tool-btn.surprise{background:linear-gradient(135deg,var(--amber-soft),var(--amber));border-color:transparent;color:var(--green-950)}
+.tool-btn.surprise:hover{box-shadow:0 8px 20px rgba(242,165,43,.4);color:var(--green-950)}
+select.tool-btn{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235d6d65' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer}
+.count-badge{font-family:var(--font-mono);font-size:13px;color:var(--muted);background:var(--sand);padding:6px 14px;border-radius:999px;white-space:nowrap}
+
+/* grid + cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:22px}
+.card{
+  background:var(--white);border:1px solid var(--sand);border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--shadow-sm);transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+  display:flex;flex-direction:column;animation:cardIn .45s ease both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--sand-2)}
+.cover{position:relative;height:150px;display:grid;place-items:center;overflow:hidden}
+.cover::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:16px 16px;opacity:.4;z-index:1}
+.cover::after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.28));z-index:1}
+.cat-hotel{background:linear-gradient(135deg,#1e3a8a,#2563eb)}
+.cat-restaurant{background:linear-gradient(135deg,#c2410c,#f97316)}
+.cat-supermarket{background:linear-gradient(135deg,#166534,#22c55e)}
+.cat-attraction{background:linear-gradient(135deg,#5b21b6,#8b5cf6)}
+.cat-shopping{background:linear-gradient(135deg,#9d174d,#ec4899)}
+.cat-nightlife{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cover-emoji{font-size:52px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4));transition:transform .3s;z-index:2}
+.card:hover .cover-emoji{transform:scale(1.12) rotate(-4deg)}
+.cat-badge{
+  position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.94);color:var(--ink);font-size:11.5px;font-weight:700;
+  padding:5px 12px;border-radius:999px;box-shadow:var(--shadow-sm);letter-spacing:.02em;
+}
+.fav-btn{
+  position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:50%;
+  border:none;background:rgba(255,255,255,.92);font-size:16px;display:grid;place-items:center;
+  transition:transform .2s,background .2s;box-shadow:var(--shadow-sm);
+}
+.fav-btn:hover{transform:scale(1.12)}
+.fav-btn.saved{background:var(--red)}
+.trip-btn{
+  position:absolute;top:52px;right:10px;z-index:3;width:34px;height:34px;border-radius:50%;
+  border:none;background:rgba(255,255,255,.92);font-size:15px;display:grid;place-items:center;
+  transition:transform .2s,background .2s;box-shadow:var(--shadow-sm);
+}
+.trip-btn:hover{transform:scale(1.12)}
+.trip-btn.added{background:var(--green-700)}
+.rev-cnt{font-weight:500;color:var(--muted);font-size:11.5px}
+.card-body{padding:18px 18px 16px;display:flex;flex-direction:column;flex:1}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:5px}
+.card-top h3{font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.rating{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:14px;color:var(--green-800);background:var(--green-50);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.district{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin-bottom:9px}
+.price{color:var(--amber-deep);font-weight:700;font-size:12px;letter-spacing:.06em}
+.desc{color:var(--muted);font-size:14px;margin-bottom:13px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.tag{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--cream);border:1px solid var(--sand);padding:3px 10px;border-radius:999px}
+.card-actions{display:flex;gap:9px;margin-top:auto}
+.btn-dir,.btn-map{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;
+  font-size:13.5px;padding:11px 12px;border-radius:12px;transition:all .2s;
+}
+.btn-dir{background:var(--green-800);color:#fff;border:none}
+.btn-dir:hover{background:var(--green-700);transform:translateY(-1px);box-shadow:0 6px 14px rgba(8,55,40,.3)}
+.btn-map{background:var(--cream);color:var(--green-800);border:1px solid var(--sand-2)}
+.btn-map:hover{border-color:var(--green-600);background:var(--green-50);transform:translateY(-1px)}
+.empty-state{text-align:center;padding:70px 20px;color:var(--muted)}
+.empty-state .big{font-size:52px;margin-bottom:12px}
+.empty-state h3{font-family:var(--font-display);font-size:22px;color:var(--ink);margin-bottom:6px}
+
+/* ══════════════ MAP ══════════════ */
+.map-section{background:var(--sand);border-top:1px solid var(--sand-2);border-bottom:1px solid var(--sand-2)}
+.map-section .section{padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px)}
+.map-shell{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);border:6px solid var(--white)}
+#yaoundeMap{width:100%;height:560px;background:#dbe7dd}
+.leaflet-container{font-family:var(--font-body)}
+.place-popup{font-family:var(--font-body)}
+.place-popup .pp-name{font-family:var(--font-display);font-weight:600;font-size:16px;margin-bottom:2px}
+.place-popup .pp-meta{font-size:12px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.place-popup .pp-dir{
+  display:inline-flex;align-items:center;gap:6px;background:var(--green-800);color:#fff;text-decoration:none;
+  font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:999px;transition:background .2s;
+}
+.place-popup .pp-dir:hover{background:var(--green-700)}
+.pin{position:relative;width:34px;height:34px;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);
+  display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,.3);}
+.pin span{transform:rotate(45deg);font-size:15px;line-height:1}
+.pin-hotel{background:var(--cat-hotel)}.pin-restaurant{background:var(--cat-restaurant)}
+.pin-supermarket{background:var(--cat-supermarket)}.pin-attraction{background:var(--cat-attraction)}
+.pin-shopping{background:var(--cat-shopping)}.pin-nightlife{background:var(--cat-nightlife)}
+.map-legend{
+  position:absolute;bottom:18px;left:18px;z-index:500;background:rgba(255,255,255,.95);
+  border-radius:14px;box-shadow:var(--shadow-md);padding:12px 16px;backdrop-filter:blur(6px);
+  max-width:200px;border:1px solid var(--sand);
+}
+.map-legend h4{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--faint);font-family:var(--font-mono);margin-bottom:8px}
+.map-legend .lg{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--muted);padding:3px 0;cursor:pointer;border-radius:8px;transition:color .15s}
+.map-legend .lg:hover{color:var(--green-800)}
+.map-legend .lg.off{opacity:.35}
+.map-locate{
+  position:absolute;top:18px;right:18px;z-index:500;background:var(--white);border:1px solid var(--sand-2);
+  border-radius:999px;padding:10px 16px;font-weight:600;font-size:13px;color:var(--green-800);
+  display:inline-flex;align-items:center;gap:7px;box-shadow:var(--shadow-md);transition:all .2s;
+}
+.map-locate:hover{background:var(--green-50);transform:translateY(-1px)}
+.map-locate svg{width:14px;height:14px}
+
+/* ══════════════ ABOUT / FOOTER ══════════════ */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.about-card{background:var(--white);border:1px solid var(--sand);border-radius:var(--r-lg);padding:26px;transition:transform .25s,box-shadow .25s}
+.about-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.about-card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:16px;background:var(--green-50)}
+.about-card h3{font-family:var(--font-display);font-weight:600;font-size:18px;margin-bottom:7px}
+.about-card p{color:var(--muted);font-size:14px}
+footer{background:var(--green-950);color:rgba(255,255,255,.75);padding:56px clamp(16px,4vw,48px) 30px}
+.footer-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px}
+.footer-grid h4{color:#fff;font-family:var(--font-display);font-weight:600;font-size:16px;margin-bottom:14px}
+.footer-grid p{font-size:14px;max-width:340px}
+.footer-grid ul{list-style:none}
+.footer-grid li{margin-bottom:8px}
+.footer-grid a{font-size:14px;text-decoration:none;color:rgba(255,255,255,.7);transition:color .2s}
+.footer-grid a:hover{color:var(--amber)}
+.footer-bottom{
+  max-width:1280px;margin:0 auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--font-mono);font-size:11.5px;color:rgba(255,255,255,.45);letter-spacing:.04em;
+}
+
+/* ══════════════ MODAL ══════════════ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;background:rgba(5,35,26,.6);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.show{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--white);border-radius:var(--r-lg);max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:modalIn .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes modalIn{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+.modal-cover{height:170px;position:relative;display:grid;place-items:center;overflow:hidden}
+.modal-cover::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:16px 16px;opacity:.4;z-index:1}
+.modal-cover .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.modal-cover .cover-emoji{font-size:72px;z-index:2}
+.modal-close{
+  position:absolute;top:12px;right:12px;z-index:3;width:36px;height:36px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.94);font-size:17px;display:grid;place-items:center;transition:transform .2s,background .2s;box-shadow:var(--shadow-sm);
+}
+.modal-close:hover{transform:rotate(90deg);background:#fff}
+.modal-body{padding:24px}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.modal-head h3{font-family:var(--font-display);font-weight:600;font-size:26px;letter-spacing:-.01em;line-height:1.15}
+.modal-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.modal-meta .m-chip{font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;color:#fff}
+.modal-meta .m-dist{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:13.5px}
+.modal-desc{color:var(--muted);font-size:15px;margin-bottom:16px}
+.modal-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.modal-actions{display:flex;flex-direction:column;gap:10px}
+.modal-actions a,.modal-actions button{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px;border-radius:14px;
+  font-weight:600;font-size:14.5px;text-decoration:none;transition:all .2s;
+}
+.m-dir{background:var(--green-800);color:#fff;border:none}
+.m-dir:hover{background:var(--green-700);transform:translateY(-1px)}
+.m-gmaps{background:var(--cream);color:var(--green-800);border:1.5px solid var(--sand-2)}
+.m-gmaps:hover{border-color:var(--green-600);background:var(--green-50)}
+.m-map{background:transparent;color:var(--muted);border:none;font-size:13.5px}
+.m-map:hover{color:var(--green-800)}
+
+/* ══════════════ AUTH PAGE ══════════════ */
+.auth-overlay{
+  position:fixed;inset:0;z-index:1200;background:rgba(5,35,26,.72);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.auth-overlay.show{display:flex;animation:fadeIn .25s ease}
+.auth-card{
+  display:grid;grid-template-columns:1.05fr 1fr;width:100%;max-width:880px;max-height:92vh;overflow:hidden;
+  background:var(--white);border-radius:24px;box-shadow:var(--shadow-lg);animation:modalIn .35s cubic-bezier(.2,.9,.3,1.15);
+}
+.auth-brand{position:relative;background:linear-gradient(160deg,var(--green-950),var(--green-800));color:#fff;overflow:hidden;display:flex;align-items:flex-end;padding:40px 36px;min-height:440px}
+.auth-brand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.auth-brand .shade{position:absolute;inset:0;background:linear-gradient(200deg,rgba(5,35,26,.25) 0%,rgba(5,35,26,.72) 75%,var(--green-950) 100%)}
+.auth-brand-inner{position:relative;z-index:2}
+.auth-brand .ab-emoji{font-size:44px;margin-bottom:14px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.auth-brand h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;margin-bottom:10px}
+.auth-brand p{color:rgba(255,255,255,.78);font-size:14.5px;font-weight:300;max-width:320px}
+.auth-brand .ab-fact{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.auth-brand .ab-fact span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 11px;border-radius:999px;color:var(--amber-soft)}
+.auth-form-side{position:relative;padding:38px 38px 30px;overflow-y:auto}
+.auth-close{
+  position:absolute;top:14px;right:14px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid var(--sand);
+  background:var(--white);font-size:15px;display:grid;place-items:center;transition:transform .2s,background .2s;box-shadow:var(--shadow-sm);
+}
+.auth-close:hover{transform:rotate(90deg);background:var(--cream)}
+.auth-tabs{display:flex;background:var(--cream);border:1px solid var(--sand);border-radius:999px;padding:4px;margin-bottom:26px;position:relative}
+.auth-tabs button{
+  flex:1;border:none;background:none;padding:11px 8px;border-radius:999px;font-weight:700;font-size:14px;
+  color:var(--muted);transition:color .25s;position:relative;z-index:1;
+}
+.auth-tabs button.active{color:#fff}
+.auth-tabs .tab-pill{position:absolute;top:4px;bottom:4px;width:calc(50% - 4px);background:var(--green-800);border-radius:999px;transition:transform .3s cubic-bezier(.2,.9,.3,1.2);z-index:0}
+.auth-tabs .tab-pill.right{transform:translateX(100%)}
+.auth-field{margin-bottom:16px}
+.auth-field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.auth-field input{
+  width:100%;border:1.5px solid var(--sand-2);background:var(--white);color:var(--ink);
+  padding:12px 14px;border-radius:12px;font-family:var(--font-body);font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.auth-field input:focus{border-color:var(--green-600);box-shadow:0 0 0 4px rgba(18,96,63,.12)}
+.auth-field input.invalid{border-color:var(--red)}
+.auth-field input.invalid:focus{box-shadow:0 0 0 4px rgba(206,59,46,.12)}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:46px}
+.pw-toggle{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:17px;
+  padding:6px;opacity:.55;transition:opacity .2s;
+}
+.pw-toggle:hover{opacity:1}
+.auth-err{display:none;font-size:12.5px;color:var(--red);margin-top:5px}
+.auth-err.show{display:block;animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.strength{display:flex;align-items:center;gap:10px;margin-top:8px}
+.strength-bar{flex:1;height:5px;border-radius:3px;background:var(--sand);overflow:hidden}
+.strength-bar i{display:block;height:100%;width:0;border-radius:3px;transition:width .3s,background .3s}
+.strength-bar.weak i{width:33%;background:var(--red)}
+.strength-bar.fair i{width:66%;background:var(--amber)}
+.strength-bar.strong i{width:100%;background:#22c55e}
+.strength span{font-size:11.5px;font-weight:700;color:var(--muted);min-width:44px;text-align:right}
+.auth-submit{
+  width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--green-800);color:#fff;border:none;font-weight:700;font-size:15.5px;
+  padding:15px;border-radius:14px;margin-top:6px;transition:background .2s,transform .2s,box-shadow .2s;
+  box-shadow:0 8px 20px rgba(8,55,40,.25);
+}
+.auth-submit:hover{background:var(--green-700);transform:translateY(-1px)}
+.auth-submit:disabled{opacity:.75;cursor:wait;transform:none}
+.auth-submit .spinner{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+.auth-submit.loading .spinner{display:inline-block}
+.auth-submit.loading .auth-submit-label{opacity:.85}
+.auth-switch{text-align:center;font-size:13.5px;color:var(--muted);margin-top:16px}
+.auth-switch a{color:var(--green-700);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.auth-switch a:hover{color:var(--green-600)}
+.auth-demo{margin-top:14px;font-size:11.5px;color:var(--faint);text-align:center;font-family:var(--font-mono);border-top:1px dashed var(--sand);padding-top:12px}
+.auth-card.success .auth-submit{background:#22c55e}
+.auth-card.success .auth-submit-label{animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* toasts */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:4000;display:flex;flex-direction:column;gap:8px;max-width:min(340px,90vw)}
+.toast{background:var(--green-950);color:#fff;border-radius:12px;padding:13px 18px;font-size:13.5px;box-shadow:var(--shadow-lg);animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.toast.success{background:linear-gradient(135deg,var(--green-700),var(--green-600))}
+.toast.danger{background:var(--red)}
+.toast.info{background:var(--green-900)}
+
+/* ══════════════ TRIP PLANNER ══════════════ */
+.trip-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.trip-stops{font-family:var(--font-mono);font-size:13px;color:var(--muted);background:var(--sand);padding:6px 14px;border-radius:999px}
+.trip-list{display:flex;flex-direction:column;gap:12px}
+.trip-row{
+  display:flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--sand);
+  border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-sm);
+  transition:box-shadow .2s,transform .2s;animation:cardIn .4s ease both;
+}
+.trip-row:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.tr-idx{width:34px;height:34px;border-radius:50%;background:var(--green-50);color:var(--green-800);
+  font-family:var(--font-mono);font-weight:700;font-size:13px;display:grid;place-items:center;flex-shrink:0}
+.tr-emoji{font-size:24px;flex-shrink:0}
+.tr-info{flex:1;min-width:0}
+.tr-info b{font-family:var(--font-display);font-weight:600;font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-info span{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:1px}
+.tr-ctrl{display:flex;gap:6px;flex-shrink:0}
+.tr-btn{width:32px;height:32px;border-radius:10px;border:1px solid var(--sand-2);background:var(--cream);
+  font-size:14px;display:grid;place-items:center;transition:all .2s;color:var(--muted)}
+.tr-btn:hover:not(:disabled){border-color:var(--green-600);color:var(--green-800);background:var(--green-50)}
+.tr-btn:disabled{opacity:.35;cursor:default}
+.tr-btn.danger:hover{border-color:var(--red);color:var(--red);background:rgba(206,59,46,.06)}
+.trip-empty{text-align:center;padding:44px 20px;color:var(--muted);background:rgba(255,255,255,.6);
+  border:1.5px dashed var(--sand-2);border-radius:var(--r-lg)}
+.trip-empty .big{font-size:40px;margin-bottom:10px}
+.trip-empty h3{font-family:var(--font-display);font-size:19px;color:var(--ink);margin-bottom:4px}
+.trip-empty p{font-size:14px}
+.btn-route{
+  display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--amber),var(--amber-deep));
+  color:var(--green-950);font-weight:700;font-size:14.5px;padding:13px 22px;border-radius:999px;text-decoration:none;
+  box-shadow:0 8px 20px rgba(242,165,43,.35);transition:transform .2s,box-shadow .2s;
+}
+.btn-route:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(242,165,43,.45)}
+.btn-route:disabled{opacity:.5;pointer-events:none}
+.btn-clear{
+  display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--sand-2);background:var(--white);
+  color:var(--red);font-weight:600;font-size:13.5px;padding:11px 18px;border-radius:999px;transition:all .2s;
+}
+.btn-clear:hover{border-color:var(--red);background:rgba(206,59,46,.05)}
+
+/* ══════════════ REVIEWS ══════════════ */
+.modal-reviews{margin-bottom:20px;border-top:1px solid var(--sand);padding-top:18px}
+.modal-reviews h4{font-family:var(--font-display);font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mr-count{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);font-weight:400}
+.mr-avg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-800);background:var(--green-50);padding:3px 10px;border-radius:999px;font-weight:700;margin:10px 0 14px}
+.review-form{background:var(--cream);border:1px solid var(--sand);border-radius:14px;padding:14px;margin-bottom:14px}
+.review-form label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.star-input{display:flex;gap:4px;margin-bottom:10px}
+.star-input button{background:none;border:none;font-size:24px;line-height:1;color:var(--sand-2);transition:transform .15s,color .15s}
+.star-input button.on{color:var(--amber)}
+.star-input button:hover{transform:scale(1.18)}
+.review-form textarea{width:100%;border:1.5px solid var(--sand-2);background:var(--white);border-radius:12px;
+  padding:10px 12px;font-family:var(--font-body);font-size:13.5px;color:var(--ink);resize:vertical;min-height:64px;outline:none;transition:border-color .2s,box-shadow .2s}
+.review-form textarea:focus{border-color:var(--green-600);box-shadow:0 0 0 4px rgba(18,96,63,.12)}
+.review-form .rf-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.review-form .rf-err{font-size:12px;color:var(--red);font-weight:600}
+.review-submit{background:var(--green-800);color:#fff;border:none;font-weight:700;font-size:13.5px;
+  padding:10px 18px;border-radius:999px;transition:background .2s,transform .2s}
+.review-submit:hover{background:var(--green-700);transform:translateY(-1px)}
+.review-submit:disabled{opacity:.7;cursor:wait}
+.review-signin{font-size:13px;color:var(--muted);background:var(--cream);border:1px dashed var(--sand-2);
+  border-radius:14px;padding:14px;margin-bottom:14px;text-align:center}
+.review-signin a{color:var(--green-700);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.review-list{display:flex;flex-direction:column;gap:10px}
+.review-item{background:var(--white);border:1px solid var(--sand);border-radius:14px;padding:13px 15px}
+.review-item .ri-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.review-item .ri-name{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.review-item .ri-stars{color:var(--amber);font-size:13px;letter-spacing:1px}
+.review-item .ri-mine{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--green-100);color:var(--green-800);padding:2px 8px;border-radius:999px}
+.review-item .ri-date{font-size:11.5px;color:var(--faint);font-family:var(--font-mono)}
+.review-item p{font-size:13.5px;color:var(--muted)}
+.review-item .ri-del{background:none;border:none;color:var(--faint);font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:2px;transition:color .15s}
+.review-item .ri-del:hover{color:var(--red)}
+.m-trip{background:transparent;color:var(--green-800);border:1.5px dashed var(--sand-2)}
+.m-trip.added{border-style:solid;background:var(--green-50)}
+
+/* burger + responsive */
+.burger{
+  display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;
+  border:1.5px solid var(--sand-2);background:var(--white);font-size:18px;transition:all .2s;
+}
+.burger:hover{border-color:var(--green-600);color:var(--green-800)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:820px){
+  .burger{display:inline-flex}
+  .nav-links{
+    display:none;position:absolute;top:calc(100% + 8px);left:16px;right:16px;z-index:900;
+    background:var(--white);border:1px solid var(--sand);border-radius:16px;box-shadow:var(--shadow-lg);
+    padding:10px;flex-direction:column;align-items:stretch;gap:2px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 16px;border-radius:12px;font-size:15px}
+  #yaoundeMap{height:420px}
+  .map-legend{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding-top:110px}
+  .auth-card{grid-template-columns:1fr;max-height:94vh}
+  .auth-brand{display:none}
+  .brand-tag{max-width:120px}
+}
+@media(max-width:480px){
+  .nav-cta{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- boot loader -->
+<div id="bootLoader">
+  <div class="bl-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
+  <div class="bl-spinner"></div>
+  <div class="bl-text">Yaoundé Explorer</div>
+</div>
+<div class="load-error" id="loadError"></div>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav id="navbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark"></span>
+    <span style="min-width:0">
+      <span class="brand-name">Yaoundé <em>Explorer</em><span class="flag-bar"><i></i><i></i><i></i></span></span>
+      <div class="brand-tag" data-i18n="nav.tagline">Cameroon · Ville aux Sept Collines</div>
+    </span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#explore" data-i18n="nav.explore">Explore</a>
+    <a href="#map" data-i18n="nav.map">Map</a>
+    <a href="#trip" data-i18n="nav.trip">Trip</a>
+    <a href="#about" data-i18n="nav.about">About</a>
+  </div>
+  <div class="nav-right">
+    <button class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+    <button class="theme-btn" id="themeBtn" aria-label="Switch to dark mode"></button>
+    <button class="lang-btn" id="langBtn" aria-label="Switch language">FR</button>
+    <a class="nav-cta" href="#explore">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6.5" cy="6.5" r="4.5"/><line x1="10" y1="10" x2="14.5" y2="14.5"/></svg>
+      <span data-i18n="nav.discover">Discover Yaoundé</span>
+    </a>
+    <div id="authArea">
+      <button class="nav-cta auth-btn" id="signInBtn" data-i18n="nav.signIn">Sign in</button>
+      <div class="user-chip" id="userChip" style="display:none">
+        <button class="avatar" id="avatarBtn" aria-label="Account menu">··</button>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="ud-name" id="udName"></div>
+          <div class="ud-email" id="udEmail"></div>
+          <button id="logoutBtn" data-i18n="nav.signOut">Sign out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<header class="hero" id="top">
+  <div class="hero-photo">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Star_Building%2C_Yaound%C3%A9%2C_Cameroon.jpg?width=1600" alt="">
+    <div class="shade"></div>
+  </div>
+  <svg class="hero-contour" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,420 C180,360 320,520 520,470 C720,420 820,300 1000,340 C1180,380 1320,300 1440,330" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M0,500 C200,440 380,600 600,540 C820,480 940,380 1140,420 C1280,450 1380,380 1440,410" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <path d="M0,590 C240,530 420,690 660,620 C900,550 1020,470 1240,500 C1340,516 1400,470 1440,490" fill="none" stroke="#fff" stroke-width="1"/>
+    <path d="M0,680 C280,630 460,770 720,700 C980,630 1100,560 1440,600" fill="none" stroke="#fff" stroke-width="1"/>
+  </svg>
+
+  <div class="hero-inner">
+    <span class="hero-eyebrow"><span class="flag-bar"><i></i><i></i><i></i></span><span data-i18n="hero.eyebrow">Cameroon · Central Africa</span></span>
+    <h1 data-i18n-html="hero.title">Discover <em>Yaoundé</em>,<br>the City of Seven Hills</h1>
+    <p class="hero-sub" data-i18n="hero.sub">From five-star hotels and legendary restaurants to lively markets and lush green hills — explore the best of Cameroon's capital, then get there with one tap.</p>
+    <div class="hero-ctas">
+      <a class="btn-hero solid" href="#explore" data-i18n="hero.ctaExplore"> Explore Places</a>
+      <a class="btn-hero ghost" href="#map" data-i18n="hero.ctaMap"> Open the Map</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b id="statPlaces">0</b><span data-i18n="hero.statPlaces">Places to visit</span></div>
+      <div class="hstat"><b id="statCats">0</b><span data-i18n="hero.statCats">Categories</span></div>
+      <div class="hstat"><b id="statRating">0.0</b><span data-i18n="hero.statRating">Avg. rating</span></div>
+      <div class="hstat"><b>7</b><span data-i18n="hero.statHills">Green hills</span></div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span data-i18n="hero.scroll">Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0l-5-5m5 5l5-5"/></svg>
+  </div>
+</header>
+
+<!-- ══════════════ EXPLORE ══════════════ -->
+<main class="section" id="explore">
+  <div class="section-head reveal">
+    <div class="eyebrow" data-i18n="explore.eyebrow">Explore · Explorez</div>
+    <h2 data-i18n-html="explore.title">The best of <em>Yaoundé</em>,<br>all in one place</h2>
+    <p data-i18n-html="explore.sub">Filter by category, search by name or district, and hit <strong>Directions</strong> on any card to launch turn-by-turn navigation in Google Maps.</p>
+  </div>
+
+  <div class="chip-row reveal" id="chipRow"></div>
+
+  <div class="toolbar reveal">
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6.5" cy="6.5" r="4.5"/><line x1="10" y1="10" x2="14.5" y2="14.5"/></svg>
+      <input class="search-input" id="searchInput" type="text" data-i18n-ph="explore.search" placeholder="Search hotels, districts, food…" autocomplete="off">
+    </div>
+    <button class="tool-btn surprise" id="surpriseBtn" data-i18n="explore.surprise"> Surprise me</button>
+    <select class="tool-btn" id="sortSelect">
+      <option value="featured" data-i18n="explore.sortFeatured">Sort: Featured</option>
+      <option value="rating" data-i18n="explore.sortRating">Sort: Top rated</option>
+      <option value="name" data-i18n="explore.sortName">Sort: A → Z</option>
+    </select>
+    <span class="count-badge" id="countBadge">0 places</span>
+  </div>
+
+  <div class="grid" id="placeGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div>
+    <h3 data-i18n="explore.nothingTitle">Nothing found</h3>
+    <p data-i18n="explore.nothingSub">Try a different search or category.</p>
+  </div>
+</main>
+
+<!-- ══════════════ MAP ══════════════ -->
+<section class="map-section" id="map">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-i18n="map.eyebrow">Interactive Map · Carte</div>
+      <h2 data-i18n-html="map.title">Find your way around <em>the hills</em></h2>
+      <p data-i18n-html="map.sub">Every place is pinned on the map. Tap a pin or use <strong>Directions</strong> on a card — it opens a Google Maps geolink straight to turn-by-turn navigation from where you are.</p>
+    </div>
+    <div class="map-shell reveal">
+      <div id="yaoundeMap"></div>
+      <div class="map-locate" id="locateBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/></svg>
+        <span data-i18n="map.locate">Use my location</span>
+      </div>
+      <div class="map-legend" id="mapLegend"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TRIP PLANNER ══════════════ -->
+<section class="section" id="trip">
+  <div class="section-head reveal">
+    <div class="eyebrow" data-i18n="trip.eyebrow">Trip Planner · Itinéraire</div>
+    <h2 data-i18n-html="trip.title">Build your <em>trip itinerary</em></h2>
+    <p data-i18n-html="trip.sub">Add places to your trip, reorder them with ↑ ↓, then open one Google Maps route that visits every stop in order.</p>
+  </div>
+  <div class="trip-toolbar reveal">
+    <span class="trip-stops" id="tripStops">0 stops</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn-route" id="tripRoute" href="#" target="_blank" rel="noopener" data-i18n="trip.openRoute"> Open full route in Google Maps</a>
+      <button class="btn-clear" id="tripClear" data-i18n="trip.clear"> Clear trip</button>
+    </div>
+  </div>
+  <div class="trip-list reveal" id="tripList"></div>
+  <div class="trip-empty" id="tripEmpty">
+    <div class="big"></div>
+    <h3 data-i18n="trip.empty">Your trip is empty</h3>
+    <p data-i18n="trip.emptySub">Tap the button on any card (or in a place's details) to start planning.</p>
+  </div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section class="section" id="about">
+  <div class="section-head reveal">
+    <div class="eyebrow" data-i18n="about.eyebrow">Why Yaoundé · Pourquoi Yaoundé</div>
+    <h2 data-i18n-html="about.title">Seven hills, endless <em>stories</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 9h4a2 2 0 0 1 2 2v10M8 7h2m-2 4h2m-2 4h2m6-8h2m-2 4h2"/></svg></div><h3 data-i18n="about.c1t">Stay in style</h3><p data-i18n="about.c1d">From the hilltop Mont Fébé resort to the elegant Hilton downtown — a room for every budget and taste.</p></div>
+    <div class="about-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Z"/></svg></div><h3 data-i18n="about.c2t">Eat like a local</h3><p data-i18n="about.c2d">Poisson braisé with foufou, ndolé, sango… Yaoundé's food scene is one of Africa's most flavourful.</p></div>
+    <div class="about-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></svg></div><h3 data-i18n="about.c3t">Nature at the door</h3><p data-i18n="about.c3d">Crater lakes, eucalyptus forests and the Mefou ape sanctuary are minutes from the city centre.</p></div>
+    <div class="about-card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><h3 data-i18n="about.c4t">Never get lost</h3><p data-i18n="about.c4d">Every card opens a Google Maps geolink — instant turn-by-turn directions from wherever you are.</p></div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4> Yaoundé Explorer</h4>
+      <p data-i18n="footer.about">A tourism guide to Cameroon's capital, built for travellers and locals alike. All geolinks open Google Maps directions directly to each place.</p>
+    </div>
+    <div>
+      <h4 data-i18n="footer.cats">Categories</h4>
+      <ul id="footerCats"></ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.districts">Popular districts</h4>
+      <ul id="footerDistricts"></ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.goodToKnow">Good to know</h4>
+      <ul>
+        <li><a href="#map" data-i18n="footer.openMap">Open the map</a></li>
+        <li><a href="#explore" data-i18n="footer.browse">Browse all places</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Yaound%C3%A9" target="_blank" rel="noopener" data-i18n="footer.gmaps">Yaoundé on Google Maps</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2026 Yaoundé Explorer · Coordinates are approximate</span>
+    <span data-i18n="footer.madeWith">Made with care in Yaoundé</span>
+    <span>Created by NBEco</span>
+  </div>
+  <div class="footer-bottom" style="justify-content:center;padding-top:10px;border-top:none">
+    <span data-i18n="footer.photos">Photos: Wikimedia Commons</span>
+  </div>
+</footer>
+
+<!-- ══════════════ DETAIL MODAL ══════════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <div class="modal-cover" id="mCover">
+      <span class="cover-emoji" id="mEmoji"></span>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-head">
+        <h3 id="mName"></h3>
+        <span class="rating" id="mRating"></span>
+      </div>
+      <div class="modal-meta">
+        <span class="m-chip" id="mCat"></span>
+        <span class="m-dist" id="mDistrict"></span>
+        <span class="price" id="mPrice"></span>
+      </div>
+      <p class="modal-desc" id="mDesc"></p>
+      <div class="modal-tags" id="mTags"></div>
+      <div class="modal-reviews" id="modalReviews">
+        <h4><span data-i18n="reviews.title">Reviews</span><span class="mr-count" id="mrCount"></span></h4>
+        <div class="mr-avg" id="mrAvg" style="display:none"></div>
+        <div id="reviewFormArea"></div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+      <div class="modal-actions">
+        <a class="m-dir" id="mDir" target="_blank" rel="noopener" data-i18n="modal.directions"> Get Directions (geolink)</a>
+        <a class="m-gmaps" id="mGmaps" target="_blank" rel="noopener" data-i18n="modal.gmaps"> Open in Google Maps</a>
+        <button class="m-trip" id="mTrip" data-i18n="card.trip">Add to trip</button>
+        <button class="m-map" id="mMap" data-i18n="modal.onMap">Show on map</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ AUTH PAGE ══════════════ -->
+<div class="auth-overlay" id="authOverlay" aria-hidden="true">
+  <div class="auth-card" id="authCard">
+    <button class="auth-close" id="authClose" aria-label="Close">✕</button>
+    <div class="auth-brand">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Monument-to-National-Reunification-2014.jpg?width=900" alt="">
+      <div class="shade"></div>
+      <div class="auth-brand-inner">
+        <div class="ab-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div>
+        <h3 id="authBrandTitle" data-i18n="auth.title">Welcome to Yaoundé Explorer</h3>
+        <p id="authBrandSub" data-i18n="auth.subtitle">Sign in to save your favourite spots and plan your trip.</p>
+        <div class="ab-fact">
+          <span id="abFact1"> 42 places</span>
+          <span> Geolink directions</span>
+          <span><span class="flag-bar" style="margin-right:6px;vertical-align:1px"><i></i><i></i><i></i></span>Cameroun</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-tabs" id="authTabs">
+        <span class="tab-pill" id="tabPill"></span>
+        <button type="button" class="active" data-auth-tab="login" data-i18n="auth.loginTab">Sign in</button>
+        <button type="button" data-auth-tab="register" data-i18n="auth.registerTab">Create account</button>
+      </div>
+      <form id="authForm" novalidate>
+        <div class="auth-field" id="fieldName">
+          <label for="a-name" data-i18n="auth.name">Full name</label>
+          <input id="a-name" type="text" autocomplete="name">
+          <span class="auth-err" id="errName"></span>
+        </div>
+        <div class="auth-field">
+          <label for="a-email" data-i18n="auth.email">Email</label>
+          <input id="a-email" type="email" autocomplete="email">
+          <span class="auth-err" id="errEmail"></span>
+        </div>
+        <div class="auth-field">
+          <label for="a-password" data-i18n="auth.password">Password</label>
+          <div class="pw-wrap">
+            <input id="a-password" type="password" autocomplete="new-password">
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <span class="auth-err" id="errPassword"></span>
+          <div class="strength" id="strengthBox" style="display:none">
+            <div class="strength-bar" id="strengthBar"><i></i></div>
+            <span id="strengthLabel"></span>
+          </div>
+        </div>
+        <div class="auth-field" id="fieldConfirm">
+          <label for="a-confirm" data-i18n="auth.confirm">Confirm password</label>
+          <input id="a-confirm" type="password" autocomplete="new-password">
+          <span class="auth-err" id="errConfirm"></span>
+        </div>
+        <button type="submit" class="auth-submit" id="authSubmit">
+          <span class="spinner"></span>
+          <span class="auth-submit-label" id="authSubmitLabel" data-i18n="auth.loginBtn">Sign in</span>
+        </button>
+        <p class="auth-switch" id="authSwitch">
+          <span data-i18n="auth.noAccount">Don't have an account?</span> <a id="authSwitchLink">…</a>
+        </p>
+        <p class="auth-demo" id="authDemoNote" data-i18n="auth.demoNote">Demo backend: accounts are stored in data/users.json on the server.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ═══════════════════ GLOBAL STATE ═══════════════════ */
+let PLACES = [];
+let I18N = { en: {}, fr: {} };
+let LANG = 'en';
+let session = null;
+let authMode = 'login';
+/* inline SVG icon set (no emojis) */
+const ICONS = {
+  hotel:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 9h4a2 2 0 0 1 2 2v10M8 7h2m-2 4h2m-2 4h2m6-8h2m-2 4h2"/></svg>',
+  restaurant:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Z"/></svg>',
+  supermarket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h7.7a2 2 0 0 0 2-1.6L20.7 8H6"/></svg>',
+  attraction:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+  shopping:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>',
+  nightlife:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4l-5.1-10.2a2 2 0 0 1-.2-.9V2"/><path d="M8.5 2h7"/></svg>',
+  heart:       '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
+  heartOutline:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
+  suitcase:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 11v4m4-4v4"/></svg>',
+  eye:         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.1 10.1 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2m-6.7-1.1a3 3 0 1 1-4.2-4.2"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+};
+const CATS = {
+  hotel:       { label: 'Hotel',         color: '#1d4ed8', cls: 'hotel',       icon: ICONS.hotel },
+  restaurant:  { label: 'Restaurant',    color: '#ea580c', cls: 'restaurant',  icon: ICONS.restaurant },
+  supermarket: { label: 'Supermarket',   color: '#16a34a', cls: 'supermarket', icon: ICONS.supermarket },
+  attraction:  { label: 'Attraction',   color: '#7c3aed', cls: 'attraction',  icon: ICONS.attraction },
+  shopping:    { label: 'Shopping',     color: '#db2777', cls: 'shopping',    icon: ICONS.shopping },
+  nightlife:   { label: 'Nightlife',    color: '#0d9488', cls: 'nightlife',   icon: ICONS.nightlife },
+};
+
+/* ═══════════════════ HELPERS ═══════════════════ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dirLink = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=driving`;
+const gmapLink = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ', Yaoundé Cameroun')}`;
+const photoUrl = p => p.photo ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(p.photo.replace(/ /g, '_')) + '?width=900' : '';
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  if (state.token) headers.Authorization = 'Bearer ' + state.token;
+  const res = await fetch(path, { ...opts, headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && state.token) {
+    state.token = null;
+    try { localStorage.removeItem('yde_token'); } catch (e) {}
+    try { localStorage.removeItem('yde_session'); } catch (e) {}
+    session = null;
+    updateAuthUI();
+  }
+  return { ok: res.ok, status: res.status, data };
+}
+
+/* ═══════════════════ I18N ═══════════════════ */
+function t(key, vars) {
+  let v = key.split('.').reduce((o, k) => (o && o[k] !== undefined) ? o[k] : undefined, I18N[LANG]);
+  if (v === undefined) v = key.split('.').reduce((o, k) => (o && o[k] !== undefined) ? o[k] : undefined, I18N.en);
+  if (typeof v === 'string' && vars) Object.entries(vars).forEach(([k, val]) => { v = v.split('{' + k + '}').join(val); });
+  return v !== undefined ? v : key;
+}
+function tPlural(key, n) { return t(key + (n > 1 ? '_plural' : ''), { n }); }
+function tTag(tag) { const r = t('tags.' + tag); return r === 'tags.' + tag ? tag : r; }
+function setLang(lang) {
+  LANG = lang;
+  try { localStorage.setItem('yde_lang', lang); } catch (e) {}
+  document.documentElement.lang = lang === 'fr' ? 'fr' : 'en';
+  applyI18n();
+  buildChips();
+  renderGrid();
+  buildLegend();
+  initStats();
+  updateMarkers();
+  updateAuthUI();
+}
+function applyI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $('langBtn').textContent = LANG === 'fr' ? 'English' : 'Français';
+  document.title = LANG === 'fr' ? 'Yaoundé Explorer — Tourisme au Cameroun' : 'Yaoundé Explorer — Cameroon Tourism';
+  updateAuthUI();
+}
+
+/* ═══════════════════ THEME ═══════════════════ */
+function isDarkTheme() { return document.documentElement.dataset.theme === 'dark'; }
+function themeGlyph(showSun) {
+  return showSun
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+}
+function updateThemeBtn() {
+  const dark = isDarkTheme();
+  $('themeBtn').innerHTML = themeGlyph(dark);
+  $('themeBtn').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+function updateMapTiles() {
+  if (tiles) {
+    const dark = isDarkTheme();
+    tiles.setUrl(dark ? DARK_TILES : LIGHT_TILES);
+    const att = dark ? TILE_ATT.dark : TILE_ATT.light;
+    if (map && map.attributionControl && prevTileAtt !== att) {
+      if (prevTileAtt) map.attributionControl.removeAttribution(prevTileAtt);
+      map.attributionControl.addAttribution(att);
+      prevTileAtt = att;
+    }
+  }
+  const m = $('themeColorMeta');
+  if (m) m.content = isDarkTheme() ? '#0b120f' : '#faf6ee';
+}
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('yde_theme', theme); } catch (e) {}
+  updateThemeBtn();
+  updateMapTiles();
+}
+function toggleTheme() { applyTheme(isDarkTheme() ? 'light' : 'dark'); }
+function initTheme() {
+  updateThemeBtn();
+  updateMapTiles();
+  $('themeBtn').addEventListener('click', toggleTheme);
+}
+
+/* ═══════════════════ DATA / BOOT ═══════════════════ */
+function showLoadError() {
+  $('bootLoader').classList.add('hidden');
+  const el = $('loadError');
+  el.style.display = 'block';
+  el.innerHTML = ' Could not load data. Start the server and reload: <code>cd yaounde-tourism && node server.js</code> → <code>http://localhost:3000</code>';
+}
+async function boot() {
+  try {
+    const [placesR, i18nR] = await Promise.all([
+      fetch('/data/places.json', { cache: 'no-store' }),
+      fetch('/data/i18n.json', { cache: 'no-store' }),
+    ]);
+    if (!placesR.ok || !i18nR.ok) throw new Error('fetch failed');
+    PLACES = await placesR.json();
+    I18N = await i18nR.json();
+  } catch (e) { showLoadError(); return; }
+
+  try { LANG = localStorage.getItem('yde_lang') || 'en'; } catch (e) {}
+  try { session = JSON.parse(localStorage.getItem('yde_session') || 'null'); } catch (e) { session = null; }
+
+  init();
+  loadReviews();
+  fetchMe();
+}
+function init() {
+  document.documentElement.lang = LANG === 'fr' ? 'fr' : 'en';
+  applyI18n();
+  buildChips();
+  renderGrid();
+  initStats();
+  initTrip();
+  initDistricts();
+  initMap();
+  buildLegend();
+  updateMarkers();
+  initReveal();
+  initAuth();
+  initHash();
+  initTheme();
+  $('bootLoader').classList.add('hidden');
+
+  $('searchInput').addEventListener('input', e => { state.q = e.target.value; applyFilters(); });
+  $('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderGrid(); });
+  $('surpriseBtn').addEventListener('click', surprise);
+  $('modalClose').addEventListener('click', closeModal);
+  $('modalOverlay').addEventListener('click', e => { if (e.target === $('modalOverlay')) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeAuth(); } });
+  $('locateBtn').addEventListener('click', locateMe);
+  $('langBtn').addEventListener('click', () => setLang(LANG === 'fr' ? 'en' : 'fr'));
+  $('burgerBtn').addEventListener('click', () => {
+    const open = $('navLinks').classList.toggle('open');
+    $('burgerBtn').setAttribute('aria-expanded', open);
+  });
+  $('navLinks').querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    $('navLinks').classList.remove('open');
+    $('burgerBtn').setAttribute('aria-expanded', 'false');
+  }));
+  window.addEventListener('scroll', () => $('navbar').classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+}
+
+/* ═══════════════════ STATE / CHIPS / GRID ═══════════════════ */
+const state = { cat: 'all', q: '', sort: 'featured', hiddenCats: new Set(), saved: new Set(), trip: [], token: null };
+try { state.saved = new Set(JSON.parse(localStorage.getItem('yde_saved') || '[]')); } catch (e) { state.saved = new Set(); }
+try { state.trip = JSON.parse(localStorage.getItem('yde_trip') || '[]'); } catch (e) { state.trip = []; }
+try { state.token = localStorage.getItem('yde_token') || null; } catch (e) { state.token = null; }
+
+function buildChips() {
+  const row = $('chipRow');
+  row.innerHTML = '';
+  const chips = [{ key: 'all', cls: '', n: PLACES.length }, { key: 'saved', cls: 'saved', n: state.saved.size }];
+  Object.entries(CATS).forEach(([k, c]) => chips.push({ key: k, cls: c.cls, n: PLACES.filter(p => p.cat === k).length }));
+  chips.forEach(ch => {
+    const b = document.createElement('button');
+    b.className = 'chip' + ((state.cat === ch.key) ? ' active' : '');
+    b.dataset.cat = ch.key;
+    const label = ch.key === 'saved' ? t('explore.saved') : t('cats.' + ch.key);
+    b.innerHTML = `${ch.key === 'saved' ? ICONS.heartOutline : (ch.cls ? `<span class="dot dot-${ch.cls}"></span>` : '')}${label}<span class="cnt">${ch.n}</span>`;
+    b.addEventListener('click', () => {
+      state.cat = ch.key;
+      row.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.cat === ch.key));
+      applyFilters();
+    });
+    row.appendChild(b);
+  });
+}
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return PLACES.filter(p => {
+    const inCat = state.cat === 'all' || (state.cat === 'saved' ? state.saved.has(p.id) : p.cat === state.cat);
+    const hay = [p.name, p.district, t('cats.' + p.cat), p.desc, p.descFr, ...p.tags].join(' ').toLowerCase();
+    return inCat && (!q || hay.includes(q));
+  });
+}
+function renderGrid() {
+  let list = filtered();
+  if (state.sort === 'rating') list = [...list].sort((a, b) => b.rating - a.rating);
+  else if (state.sort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+  else list = [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+  $('countBadge').textContent = tPlural('explore.count', list.length);
+  $('emptyState').style.display = list.length ? 'none' : 'block';
+  if (!list.length) {
+    $('emptyState').querySelector('h3').textContent = t(state.cat === 'saved' ? 'explore.savedEmpty' : 'explore.nothingTitle');
+    $('emptyState').querySelector('p').textContent = t(state.cat === 'saved' ? 'explore.savedEmptySub' : 'explore.nothingSub');
+  }
+  const grid = $('placeGrid');
+  grid.innerHTML = '';
+  list.forEach((p, i) => {
+    const c = CATS[p.cat];
+    const saved = state.saved.has(p.id);
+    const inTrip = state.trip.includes(p.id);
+    const revCount = (reviews[p.id] || []).length;
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.style.animationDelay = `${Math.min(i, 10) * 40}ms`;
+    card.innerHTML = `
+      <div class="cover cat-${c.cls}">
+        ${p.photo ? `<img class="cover-img" src="${photoUrl(p)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">` : ''}
+        <span class="cat-badge"><span class="dot dot-${c.cls}"></span>${t('cats.' + p.cat)}</span>
+        <button class="fav-btn ${saved ? 'saved' : ''}" data-id="${p.id}" aria-label="${saved ? t('card.saved') : t('card.save')}" aria-pressed="${saved}">${saved ? ICONS.heart : ICONS.heartOutline}</button>
+        <button class="trip-btn ${inTrip ? 'added' : ''}" data-id="${p.id}" aria-label="${inTrip ? t('card.inTrip') : t('card.trip')}" aria-pressed="${inTrip}">${ICONS.suitcase}</button>
+        <span class="cover-emoji">${c.icon}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <h3>${esc(p.name)}</h3>
+          <span class="rating">★ ${p.rating.toFixed(1)}${revCount ? `<span class="rev-cnt"> (${revCount})</span>` : ''}</span>
+        </div>
+        <div class="district"> ${esc(p.district)} <span class="price">${p.price || ''}</span></div>
+        <p class="desc">${esc(LANG === 'fr' ? (p.descFr || p.desc) : p.desc)}</p>
+        <div class="tags">${p.tags.map(tg => `<span class="tag">${esc(tTag(tg))}</span>`).join('')}</div>
+        <div class="card-actions">
+          <a class="btn-dir" href="${dirLink(p)}" target="_blank" rel="noopener"> ${t('card.directions')}</a>
+          <button class="btn-map" data-id="${p.id}"> ${t('card.onMap')}</button>
+        </div>
+      </div>`;
+    card.querySelector('.btn-map').addEventListener('click', () => flyTo(p, true));
+    card.querySelector('.fav-btn').addEventListener('click', e => { e.stopPropagation(); toggleSave(p.id); });
+    card.querySelector('.trip-btn').addEventListener('click', e => { e.stopPropagation(); toggleTrip(p.id); });
+    card.addEventListener('click', e => {
+      if (e.target.closest('a') || e.target.closest('.fav-btn') || e.target.closest('.btn-map')) return;
+      openModal(p);
+    });
+    grid.appendChild(card);
+  });
+}
+function applyFilters() { renderGrid(); updateMarkers(); }
+function toggleSave(id) {
+  const nowSaved = !state.saved.has(id);
+  if (nowSaved) state.saved.add(id); else state.saved.delete(id);
+  try { localStorage.setItem('yde_saved', JSON.stringify([...state.saved])); } catch (e) {}
+  toast(nowSaved ? (session ? t('toast.saved') : t('toast.savedLocal')) : t('toast.removed'), nowSaved ? 'success' : 'info');
+  if (session) api('/api/favorites', { method: 'PUT', body: { placeId: id, saved: nowSaved } }).catch(() => {});
+  buildChips(); renderGrid();
+}
+function surprise() {
+  const list = filtered();
+  if (!list.length) return;
+  openModal(list[Math.floor(Math.random() * list.length)]);
+}
+
+/* ═══════════════════ TRIP PLANNER ═══════════════════ */
+function persistTrip() {
+  try { localStorage.setItem('yde_trip', JSON.stringify(state.trip)); } catch (e) {}
+  if (session) api('/api/trip', { method: 'PUT', body: { trip: state.trip } }).catch(() => {});
+}
+function toggleTrip(id) {
+  const i = state.trip.indexOf(id);
+  if (i === -1) { state.trip.push(id); toast(t('toast.tripAdded'), 'success'); }
+  else { state.trip.splice(i, 1); toast(t('toast.tripRemoved'), 'info'); }
+  persistTrip(); renderTrip(); renderGrid();
+}
+function moveTrip(id, dir) {
+  const i = state.trip.indexOf(id);
+  const j = i + dir;
+  if (i === -1 || j < 0 || j >= state.trip.length) return;
+  [state.trip[i], state.trip[j]] = [state.trip[j], state.trip[i]];
+  persistTrip(); renderTrip();
+}
+function tripRouteLink() {
+  const pts = state.trip.map(id => PLACES.find(p => p.id === id)).filter(Boolean).map(p => `${p.lat},${p.lng}`);
+  if (!pts.length) return '#';
+  if (pts.length === 1) return `https://www.google.com/maps/dir/?api=1&destination=${pts[0]}&travelmode=driving`;
+  const u = new URL('https://www.google.com/maps/dir/');
+  u.searchParams.set('api', '1');
+  u.searchParams.set('origin', pts[0]);
+  u.searchParams.set('destination', pts[pts.length - 1]);
+  if (pts.length > 2) u.searchParams.set('waypoints', pts.slice(1, -1).join('|'));
+  u.searchParams.set('travelmode', 'driving');
+  return u.toString();
+}
+function renderTrip() {
+  const list = $('tripList');
+  list.innerHTML = '';
+  $('tripStops').textContent = tPlural('trip.stops', state.trip.length);
+  $('tripEmpty').style.display = state.trip.length ? 'none' : 'block';
+  $('tripRoute').href = tripRouteLink();
+  $('tripRoute').disabled = !state.trip.length;
+  state.trip.forEach((id, i) => {
+    const p = PLACES.find(x => x.id === id);
+    if (!p) return;
+    const c = CATS[p.cat];
+    const row = document.createElement('div');
+    row.className = 'trip-row';
+    row.innerHTML = `
+      <span class="tr-idx">${i + 1}</span>
+      <span class="tr-emoji">${c.icon}</span>
+      <div class="tr-info"><b>${esc(p.name)}</b><span><span class="dot dot-${c.cls}"></span>${t('cats.' + p.cat)} · ${esc(p.district)}</span></div>
+      <div class="tr-ctrl">
+        <button class="tr-btn" data-act="up" data-id="${p.id}" aria-label="↑" ${i === 0 ? 'disabled' : ''}>↑</button>
+        <button class="tr-btn" data-act="down" data-id="${p.id}" aria-label="↓" ${i === state.trip.length - 1 ? 'disabled' : ''}>↓</button>
+        <button class="tr-btn danger" data-act="rm" data-id="${p.id}" aria-label="✕">✕</button>
+      </div>`;
+    row.querySelector('.tr-ctrl').addEventListener('click', e => {
+      const btn = e.target.closest('.tr-btn');
+      if (!btn) return;
+      if (btn.dataset.act === 'up') moveTrip(btn.dataset.id, -1);
+      else if (btn.dataset.act === 'down') moveTrip(btn.dataset.id, 1);
+      else toggleTrip(btn.dataset.id);
+    });
+    list.appendChild(row);
+  });
+}
+function initTrip() {
+  renderTrip();
+  $('tripClear').addEventListener('click', () => {
+    if (!state.trip.length) return;
+    state.trip = [];
+    persistTrip(); renderTrip(); renderGrid();
+    toast(t('toast.tripCleared'), 'info');
+  });
+}
+
+/* ═══════════════════ ACCOUNT SYNC ═══════════════════ */
+function adoptUser(user) {
+  const mergedFav = new Set([...(user.favorites || []), ...state.saved]);
+  const mergedTrip = [...new Set([...(user.trip || []), ...state.trip])];
+  session = user;
+  state.saved = mergedFav;
+  state.trip = mergedTrip;
+  try { localStorage.setItem('yde_session', JSON.stringify(user)); } catch (e) {}
+  try { localStorage.setItem('yde_saved', JSON.stringify([...mergedFav])); } catch (e) {}
+  try { localStorage.setItem('yde_trip', JSON.stringify(mergedTrip)); } catch (e) {}
+  // push merged lists up so server and device agree
+  const favKey = [...mergedFav].sort().join(',');
+  const srvKey = [...(user.favorites || [])].sort().join(',');
+  if (state.token && favKey !== srvKey) {
+    api('/api/favorites', { method: 'PUT', body: { favorites: [...mergedFav] } }).catch(() => {});
+  }
+  if (state.token && JSON.stringify(mergedTrip) !== JSON.stringify(user.trip || [])) {
+    api('/api/trip', { method: 'PUT', body: { trip: mergedTrip } }).catch(() => {});
+  }
+}
+async function fetchMe() {
+  if (!state.token) return;
+  try {
+    const { ok, data } = await api('/api/me');
+    if (ok && data.user) {
+      adoptUser(data.user);
+      updateAuthUI(); buildChips(); renderGrid(); renderTrip();
+    }
+  } catch (e) {}
+}
+
+/* ═══════════════════ REVIEWS ═══════════════════ */
+let reviews = {};
+let reviewStars = 0;
+function reviewAvg(p) {
+  const r = reviews[p.id] || [];
+  if (!r.length) return null;
+  return (r.reduce((s, x) => s + x.rating, 0) / r.length).toFixed(1);
+}
+async function loadReviews() {
+  try {
+    const { ok, data } = await api('/api/reviews');
+    if (ok) {
+      reviews = {};
+      data.reviews.forEach(r => { (reviews[r.placeId] = reviews[r.placeId] || []).push(r); });
+      renderGrid();
+    }
+  } catch (e) {}
+}
+function starsHtml(n, editable) {
+  let html = `<div class="${editable ? 'star-input' : 'ri-stars'}">`;
+  for (let i = 1; i <= 5; i++) {
+    html += editable
+      ? `<button type="button" data-star="${i}" class="${i <= n ? 'on' : ''}" aria-label="${i}★">★</button>`
+      : `<span${i <= n ? '' : ' style="color:var(--sand-2)"'}>★</span>`;
+  }
+  return html + '</div>';
+}
+function renderReviewForm(p) {
+  const area = $('reviewFormArea');
+  if (!session) {
+    area.innerHTML = `<div class="review-signin"> ${t('reviews.signInToReview')} — <a id="revSignIn">${t('nav.signIn')}</a></div>`;
+    const link = area.querySelector('#revSignIn');
+    if (link) link.addEventListener('click', () => { closeModal(); openAuth('login'); });
+    return;
+  }
+  const mine = (reviews[p.id] || []).find(r => r.mine) || null;
+  reviewStars = mine ? mine.rating : 0;
+  area.innerHTML = `
+    <div class="review-form">
+      <label>${t('reviews.write')}</label>
+      <div class="star-input" id="rsStars">${starsHtml(reviewStars, true)}</div>
+      <textarea id="rsText" placeholder="${t('reviews.reviewPlaceholder')}" maxlength="1000">${mine ? esc(mine.text) : ''}</textarea>
+      <div class="rf-foot">
+        <span class="rf-err" id="rsErr"></span>
+        <button type="button" class="review-submit" id="rsSubmit">${t('reviews.submit')}</button>
+      </div>
+    </div>`;
+  const pNode = area.querySelector('#rsText');
+  const errEl = area.querySelector('#rsErr');
+  area.querySelectorAll('#rsStars button').forEach(b => b.addEventListener('click', () => {
+    reviewStars = +b.dataset.star;
+    area.querySelectorAll('#rsStars button').forEach(x => x.classList.toggle('on', +x.dataset.star <= reviewStars));
+  }));
+  pNode.addEventListener('input', () => { if (pNode.value.trim().length >= 2) errEl.textContent = ''; });
+  area.querySelector('#rsSubmit').addEventListener('click', async () => {
+    const text = pNode.value.trim();
+    if (!reviewStars) { errEl.textContent = t('reviews.minRating'); return; }
+    if (text.length < 2) { errEl.textContent = t('reviews.errReview'); return; }
+    const btn = area.querySelector('#rsSubmit');
+    btn.disabled = true;
+    const { ok, data } = await api('/api/reviews', { method: 'POST', body: { placeId: p.id, rating: reviewStars, text } });
+    btn.disabled = false;
+    if (ok) {
+      reviews[p.id] = data.reviews;
+      toast(mine ? t('toast.reviewUpdated') : t('toast.reviewPosted'), 'success');
+      renderReviews(p); renderGrid();
+    } else { errEl.textContent = t('auth.errGeneric'); }
+  });
+}
+function renderReviews(p) {
+  const list = reviews[p.id] || [];
+  $('mrCount').textContent = tPlural('reviews.count', list.length);
+  const avg = reviewAvg(p);
+  const avgEl = $('mrAvg');    if (avg) { avgEl.style.display = 'inline-flex'; avgEl.textContent = `★ ${t('reviews.community')}: ${avg} / 5`; }
+  else avgEl.style.display = 'none';
+  const box = $('reviewList');
+  if (!list.length) { box.innerHTML = `<div class="review-signin">${t('reviews.none')}</div>`; return; }
+  box.innerHTML = list.map(r => `
+    <div class="review-item">
+      <div class="ri-head">
+        <span class="ri-name">${esc(r.userName)}${r.mine ? `<span class="ri-mine">${t('reviews.yourReview')}</span>` : ''}<span class="ri-date">${new Date(r.createdAt).toLocaleDateString()}</span></span>
+        <span>${starsHtml(r.rating, false)}</span>
+      </div>
+      <p>${esc(r.text)}</p>
+      ${r.mine ? `<button class="ri-del" data-id="${p.id}">${t('reviews.delete')}</button>` : ''}
+    </div>`).join('');
+  box.querySelectorAll('.ri-del').forEach(b => b.addEventListener('click', async () => {
+    const { ok, data } = await api('/api/reviews?placeId=' + encodeURIComponent(p.id), { method: 'DELETE' });
+    if (ok) { reviews[p.id] = data.reviews; toast(t('toast.reviewDeleted'), 'info'); renderReviews(p); renderReviewForm(p); renderGrid(); }
+  }));
+}
+
+/* ═══════════════════ MAP ═══════════════════ */
+let markers = {}, map = null, markerLayer = null, tiles = null, prevTileAtt = null;
+const LIGHT_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const DARK_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+const TILE_ATT = {
+  light: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  dark: '&copy; OpenStreetMap contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+};
+function pinIcon(c) {
+  return L.divIcon({
+    className: '',
+    html: `<div class="pin pin-${c.cls}"><span>${c.icon}</span></div>`,
+    iconSize: [48, 52], iconAnchor: [24, 50], popupAnchor: [0, -46],
+  });
+}
+function initMap() {
+  map = L.map('yaoundeMap', { zoomControl: true }).setView([3.8667, 11.5167], 12);
+  tiles = L.tileLayer(isDarkTheme() ? DARK_TILES : LIGHT_TILES, {
+    maxZoom: 19, attribution: isDarkTheme() ? TILE_ATT.dark : TILE_ATT.light
+  }).addTo(map);
+  prevTileAtt = tiles.options.attribution;
+  markerLayer = L.layerGroup().addTo(map);
+  buildMarkers();
+  map.fitBounds(L.latLngBounds(PLACES.map(p => [p.lat, p.lng])), { padding: [40, 40] });
+}
+function buildMarkers() {
+  markers = {};
+  PLACES.forEach(p => {
+    const c = CATS[p.cat];
+    const m = L.marker([p.lat, p.lng], { icon: pinIcon(c), title: p.name });
+    m.bindPopup(`
+      <div class="place-popup">
+        <div class="pp-name">${esc(p.name)}</div>
+        <div class="pp-meta"><span>${t('cats.' + p.cat)}</span> · <span>★ ${p.rating.toFixed(1)}</span> · <span>${esc(p.district)}</span></div>
+        <a class="pp-dir" href="${dirLink(p)}" target="_blank" rel="noopener"> ${t('card.directions')}</a>
+      </div>`);
+    m.on('click', () => map.flyTo([p.lat, p.lng], 15, { duration: .7 }));
+    markers[p.id] = m;
+  });
+}
+function updateMarkers() {
+  const visible = filtered().map(p => p.id);
+  Object.entries(markers).forEach(([id, m]) => {
+    const cat = (PLACES.find(x => x.id === id) || {}).cat;
+    const shouldShow = visible.includes(id) && !state.hiddenCats.has(cat);
+    if (shouldShow) { if (!markerLayer.hasLayer(m)) m.addTo(markerLayer); }
+    else if (markerLayer.hasLayer(m)) markerLayer.removeLayer(m);
+  });
+}
+function flyTo(p, openPopup) {
+  if (!markerLayer.hasLayer(markers[p.id])) markers[p.id].addTo(markerLayer);
+  map.flyTo([p.lat, p.lng], 15, { duration: .9 });
+  if (openPopup) setTimeout(() => markers[p.id].openPopup(), 950);
+}
+function buildLegend() {
+  const lg = $('mapLegend');
+  lg.innerHTML = `<h4 data-i18n="map.legend">${t('map.legend')}</h4>`;
+  Object.entries(CATS).forEach(([key, c]) => {
+    const d = document.createElement('div');
+    d.className = 'lg' + (state.hiddenCats.has(key) ? ' off' : '');
+    d.innerHTML = `<span class="dot dot-${c.cls}"></span>${t('cats.' + key)}`;
+    d.addEventListener('click', () => {
+      d.classList.toggle('off');
+      if (state.hiddenCats.has(key)) state.hiddenCats.delete(key); else state.hiddenCats.add(key);
+      updateMarkers();
+    });
+    lg.appendChild(d);
+  });
+}
+function locateMe() {
+  if (!navigator.geolocation) { toast(t('toast.geoFail'), 'danger'); return; }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const { latitude, longitude } = pos.coords;
+      L.circleMarker([latitude, longitude], { radius: 9, color: '#f2a52b', weight: 3, fillColor: '#f2a52b', fillOpacity: .9 }).addTo(map);
+      map.flyTo([latitude, longitude], 14, { duration: .8 });
+    },
+    () => toast(t('toast.geoFail'), 'danger'),
+    { enableHighAccuracy: true, timeout: 8000 }
+  );
+}
+
+/* ═══════════════════ MODAL ═══════════════════ */
+let lastFocus = null;
+function openModal(p) {
+  const c = CATS[p.cat];
+  lastFocus = document.activeElement;
+  $('mCover').className = `modal-cover cat-${c.cls}`;
+  $('mCover').innerHTML = (p.photo ? `<img class="cover-img" src="${photoUrl(p)}" alt="${esc(p.name)}" onerror="this.remove()">` : '') +
+    `<span class="cover-emoji" id="mEmoji">${c.icon}</span>` +
+    `<button class="modal-close" id="modalClose" aria-label="Close">✕</button>`;
+  $('mName').textContent = p.name;
+  $('mRating').textContent = `★ ${p.rating.toFixed(1)}`;
+  $('mCat').textContent = t('cats.' + p.cat);
+  $('mCat').style.background = c.color;
+  $('mDistrict').textContent = ` ${p.district}`;
+  $('mPrice').textContent = p.price || '';
+  $('mDesc').textContent = LANG === 'fr' ? (p.descFr || p.desc) : p.desc;
+  $('mTags').innerHTML = p.tags.map(tg => `<span class="tag">${esc(tTag(tg))}</span>`).join('');
+  $('mDir').href = dirLink(p);
+  $('mDir').textContent = t('modal.directions');
+  $('mGmaps').href = gmapLink(p);
+  $('mGmaps').textContent = t('modal.gmaps');
+  $('mMap').textContent = t('modal.onMap');
+  $('mMap').onclick = () => { closeModal(); flyTo(p, true); };
+  const mTrip = $('mTrip');
+  const inTrip = state.trip.includes(p.id);
+  mTrip.classList.toggle('added', inTrip);
+  mTrip.textContent = t(inTrip ? 'card.inTrip' : 'card.trip');
+  mTrip.onclick = () => {
+    toggleTrip(p.id);
+    const nowIn = state.trip.includes(p.id);
+    mTrip.classList.toggle('added', nowIn);
+    mTrip.textContent = t(nowIn ? 'card.inTrip' : 'card.trip');
+  };
+  renderReviews(p);
+  renderReviewForm(p);
+  $('modalClose').addEventListener('click', closeModal);
+  $('modalOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  history.replaceState(null, '', `#place-${p.id}`);
+  $('modalClose').focus();
+}
+function closeModal() {
+  $('modalOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+  history.replaceState(null, '', location.pathname + location.search);
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+  lastFocus = null;
+}
+
+/* ═══════════════════ AUTH ═══════════════════ */
+function initials(name) {
+  return name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+}
+function updateAuthUI() {
+  if (session) {
+    $('signInBtn').style.display = 'none';
+    $('userChip').style.display = 'block';
+    $('avatarBtn').textContent = initials(session.name);
+    $('udName').textContent = `${t('nav.hello')}, ${session.name}`;
+    $('udEmail').textContent = session.email;
+  } else {
+    $('signInBtn').style.display = 'inline-flex';
+    $('userChip').style.display = 'none';
+    $('userDropdown').classList.remove('show');
+  }
+}
+function openAuth(mode) {
+  authMode = mode || 'login';
+  lastFocus = document.activeElement;
+  $('authOverlay').classList.add('show');
+  $('authOverlay').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  syncAuthTabs();
+  setAuthMode();
+  setTimeout(() => { const f = authMode === 'register' ? $('a-name') : $('a-email'); f.focus(); }, 150);
+}
+function closeAuth() {
+  $('authOverlay').classList.remove('show');
+  $('authOverlay').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+  lastFocus = null;
+}
+function setAuthMode() {
+  const isReg = authMode === 'register';
+  $('fieldName').style.display = isReg ? 'block' : 'none';
+  $('fieldConfirm').style.display = isReg ? 'block' : 'none';
+  $('strengthBox').style.display = isReg ? 'flex' : 'none';
+  $('authSubmitLabel').textContent = t(isReg ? 'auth.registerBtn' : 'auth.loginBtn');
+  $('authSubmitLabel').dataset.i18n = isReg ? 'auth.registerBtn' : 'auth.loginBtn';
+  $('authSwitch').querySelector('span').textContent = t(isReg ? 'auth.haveAccount' : 'auth.noAccount');
+  $('authSwitchLink').textContent = t(isReg ? 'auth.loginTab' : 'auth.registerTab');
+  $('a-password').autocomplete = isReg ? 'new-password' : 'current-password';
+  clearErrors();
+}
+function syncAuthTabs() {
+  document.querySelectorAll('#authTabs button').forEach(b => b.classList.toggle('active', b.dataset.authTab === authMode));
+  $('tabPill').classList.toggle('right', authMode === 'register');
+}
+function strengthScore(pw) {
+  let s = 0;
+  if (pw.length >= 6) s++;
+  if (pw.length >= 9) s++;
+  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) s++;
+  if (/\d/.test(pw)) s++;
+  if (/[^A-Za-z0-9]/.test(pw)) s++;
+  return Math.min(s, 3);
+}
+function clearErrors() {
+  document.querySelectorAll('.auth-err').forEach(el => { el.classList.remove('show'); el.textContent = ''; });
+  document.querySelectorAll('#authForm input').forEach(el => el.classList.remove('invalid'));
+  $('authCard').classList.remove('success');
+}
+function setErr(id, msg) {
+  const el = $(id);
+  el.textContent = msg;
+  el.classList.toggle('show', !!msg);
+  const input = el.previousElementSibling;
+  if (input && input.tagName === 'INPUT') input.classList.toggle('invalid', !!msg);
+}
+function validateAuth() {
+  const name = $('a-name').value.trim();
+  const email = $('a-email').value.trim();
+  const pw = $('a-password').value;
+  const cf = $('a-confirm').value;
+  const isReg = authMode === 'register';
+  let ok = true;
+  const test = (cond, id, msg) => { if (cond) { setErr(id, msg); ok = false; } else setErr(id, ''); };
+  test(isReg && name.length < 2, 'errName', t('auth.errName'));
+  test(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), 'errEmail', t('auth.errEmail'));
+  test(pw.length < 6, 'errPassword', t('auth.errPassword'));
+  test(isReg && pw !== cf, 'errConfirm', t('auth.errConfirm'));
+  return ok;
+}
+async function submitAuth(e) {
+  e.preventDefault();
+  if (!validateAuth()) return;
+  const btn = $('authSubmit');
+  btn.classList.add('loading'); btn.disabled = true;
+  const body = { name: $('a-name').value.trim(), email: $('a-email').value.trim(), password: $('a-password').value };
+  try {
+    const res = await fetch(authMode === 'register' ? '/api/register' : '/api/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      btn.classList.remove('loading'); btn.classList.add('success');
+      $('authSubmitLabel').textContent = '✓';
+      state.token = data.token;
+      try { localStorage.setItem('yde_token', state.token); } catch (err) {}
+      adoptUser(data.user);
+      const name = session.name;
+      toast(t(authMode === 'register' ? 'auth.registered' : 'auth.welcome', { name }), 'success');
+      updateAuthUI(); buildChips(); renderGrid(); renderTrip();
+      setTimeout(() => { closeAuth(); btn.classList.remove('success'); btn.classList.remove('loading'); btn.disabled = false; setAuthMode(); }, 950);
+    } else {
+      btn.classList.remove('loading'); btn.disabled = false;
+      const msg = data.error === 'exists' ? t('auth.errExists')
+        : (data.error === 'invalid' ? t('auth.errLogin')
+        : (data.error === 'name' ? t('auth.errName')
+        : (data.error === 'email' ? t('auth.errEmail')
+        : (data.error === 'password' ? t('auth.errPassword') : t('auth.errGeneric')))));
+      if (data.error === 'exists' || data.error === 'name') setErr('errName', msg);
+      else if (data.error === 'email') setErr('errEmail', msg);
+      else if (data.error === 'password') setErr('errPassword', msg);
+      else setErr('errPassword', msg);
+    }
+  } catch (err) {
+    btn.classList.remove('loading'); btn.disabled = false;
+    setErr('errPassword', t('auth.errNetwork'));
+  }
+}
+function logout() {
+  if (state.token) api('/api/logout', { method: 'POST' }).catch(() => {});
+  session = null;
+  state.token = null;
+  try { localStorage.removeItem('yde_session'); } catch (e) {}
+  try { localStorage.removeItem('yde_token'); } catch (e) {}
+  updateAuthUI();
+  toast(t('auth.loggedOut'), 'info');
+}
+function initAuth() {
+  updateAuthUI();
+  document.querySelectorAll('#authTabs button').forEach(b => b.addEventListener('click', () => {
+    authMode = b.dataset.authTab;
+    syncAuthTabs(); setAuthMode();
+  }));
+  $('authSwitchLink').addEventListener('click', () => {
+    authMode = authMode === 'register' ? 'login' : 'register';
+    syncAuthTabs(); setAuthMode();
+  });
+  $('authForm').addEventListener('submit', submitAuth);
+  $('authClose').addEventListener('click', closeAuth);
+  $('authOverlay').addEventListener('click', e => { if (e.target === $('authOverlay')) closeAuth(); });
+  $('signInBtn').addEventListener('click', () => openAuth('login'));
+  $('avatarBtn').addEventListener('click', e => { e.stopPropagation(); $('userDropdown').classList.toggle('show'); });
+  $('logoutBtn').addEventListener('click', () => { $('userDropdown').classList.remove('show'); logout(); });
+  document.addEventListener('click', e => {
+    if (!$('userChip').contains(e.target)) $('userDropdown').classList.remove('show');
+  });
+  $('pwToggle').addEventListener('click', () => {
+    const inp = $('a-password');
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    $('pwToggle').innerHTML = show ? ICONS.eyeOff : ICONS.eye;
+  });
+  $('a-password').addEventListener('input', () => {
+    if (authMode !== 'register') return;
+    const s = strengthScore($('a-password').value);
+    const bar = $('strengthBar');
+    bar.className = 'strength-bar ' + ['weak', 'weak', 'fair', 'strong'][s];
+    $('strengthLabel').textContent = t('auth.strength.' + ['weak', 'weak', 'fair', 'strong'][s]);
+  });
+  ['a-name', 'a-email', 'a-password', 'a-confirm'].forEach(id => {
+    $(id).addEventListener('input', () => { if ($(id).classList.contains('invalid')) validateAuth(); });
+  });
+}
+
+/* ═══════════════════ MISC UI ═══════════════════ */
+function toast(msg, type = 'info') {
+  let wrap = $('toasts');
+  if (!wrap) { wrap = document.createElement('div'); wrap.className = 'toast-container'; wrap.id = 'toasts'; document.body.appendChild(wrap); }
+  const tEl = document.createElement('div');
+  tEl.className = `toast ${type}`;
+  tEl.textContent = msg;
+  wrap.appendChild(tEl);
+  setTimeout(() => { tEl.style.opacity = '0'; tEl.style.transition = 'opacity .3s'; setTimeout(() => tEl.remove(), 300); }, 3200);
+}
+function initStats() {
+  $('statPlaces').textContent = PLACES.length;
+  $('abFact1').textContent = tPlural('explore.count', PLACES.length);
+  $('statCats').textContent = Object.keys(CATS).length;
+  $('statRating').textContent = (PLACES.reduce((s, p) => s + p.rating, 0) / PLACES.length).toFixed(1);
+  $('footerCats').innerHTML = Object.entries(CATS)
+    .map(([k, c]) => `<li><a href="#explore" data-cat-link="${k}">${c.icon} ${t('cats.' + k)}</a></li>`).join('');
+  document.querySelectorAll('[data-cat-link]').forEach(a => a.addEventListener('click', () => {
+    state.cat = a.dataset.catLink;
+    document.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch.dataset.cat === state.cat));
+    applyFilters();
+  }));
+}
+function initDistricts() {
+  const districts = [...new Set(PLACES.map(p => p.district))].sort();
+  $('footerDistricts').innerHTML = districts.map(d => `<li><a href="#explore" data-district="${esc(d)}">${esc(d)}</a></li>`).join('');
+  document.querySelectorAll('[data-district]').forEach(a => a.addEventListener('click', () => {
+    state.q = a.dataset.district;
+    state.cat = 'all';
+    $('searchInput').value = state.q;
+    document.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', ch.dataset.cat === 'all'));
+    applyFilters();
+    $('explore').scrollIntoView({ behavior: 'smooth' });
+    $('navLinks').classList.remove('open');
+    $('burgerBtn').setAttribute('aria-expanded', 'false');
+  }));
+}
+function initReveal() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+function initHash() {
+  const m = location.hash.match(/^#place-(.+)$/);
+  if (m) { const p = PLACES.find(x => x.id === m[1]); if (p) setTimeout(() => openModal(p), 350); }
+}
+
+/* ═══════════════════ GO ═══════════════════ */
+boot();
+</script>
+</body>
+</html>

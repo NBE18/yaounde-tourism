@@ -1,0 +1,904 @@
+[
+ {
+  "id": "hilton",
+  "name": "Hilton Yaoundé",
+  "cat": "hotel",
+  "district": "Centre Ville",
+  "lat": 3.8627,
+  "lng": 11.5217,
+  "rating": 4.6,
+  "price": "$$$",
+  "desc": "International five-star landmark beside the Central Market, with rooftop dining and sweeping city views.",
+  "descFr": "Repère international cinq étoiles à côté du Marché Central, avec restaurant sur le toit et vues panoramiques sur la ville.",
+  "tags": [
+   "5-star",
+   "Rooftop",
+   "Business"
+  ],
+  "photo": "Hilton Hotel Yaoundé.JPG",
+  "featured": true
+ },
+ {
+  "id": "pullman",
+  "name": "Pullman Yaoundé Central",
+  "cat": "hotel",
+  "district": "Centre Ville",
+  "lat": 3.8655,
+  "lng": 11.519,
+  "rating": 4.5,
+  "price": "$$$",
+  "desc": "Sleek business hotel on Avenue du 27 Août, steps from the National Assembly and government offices.",
+  "descFr": "Hôtel d'affaires élégant sur l'avenue du 27 Août, à deux pas de l'Assemblée nationale et des ministères.",
+  "tags": [
+   "4-star",
+   "Business",
+   "Conference"
+  ],
+  "photo": ""
+ },
+ {
+  "id": "djeuga",
+  "name": "Djeuga Palace Hotel",
+  "cat": "hotel",
+  "district": "Centre Ville",
+  "lat": 3.864,
+  "lng": 11.52,
+  "rating": 4.3,
+  "price": "$$$",
+  "desc": "Elegant palace-style hotel in the heart of the city, close to the Central Market and nightlife.",
+  "descFr": "Hôtel élégant de style palais au cœur de la ville, proche du Marché Central et de la vie nocturne.",
+  "tags": [
+   "Boutique",
+   "Central"
+  ],
+  "photo": "Yaoundé-Centre ville.jpg",
+  "featured": false
+ },
+ {
+  "id": "montfebe",
+  "name": "Hôtel Mont Fébé",
+  "cat": "hotel",
+  "district": "Mont Fébé",
+  "lat": 3.9465,
+  "lng": 11.513,
+  "rating": 4.7,
+  "price": "$$$",
+  "desc": "Legendary hilltop resort surrounded by forest, with pools, tennis courts and the Benedictine museum nearby.",
+  "descFr": "Resort mythique perché sur la colline, entouré de forêt, avec piscines, courts de tennis et le musée des Bénédictins à proximité.",
+  "tags": [
+   "Resort",
+   "Pool",
+   "Hilltop views"
+  ],
+  "photo": "Hotel Mont Febe.jpg",
+  "featured": true
+ },
+ {
+  "id": "lafalaise",
+  "name": "Hôtel La Falaise",
+  "cat": "hotel",
+  "district": "Centre / Bastos",
+  "lat": 3.871,
+  "lng": 11.5135,
+  "rating": 4.1,
+  "price": "$$$",
+  "desc": "Comfortable hillside hotel with a garden terrace and easy access to the diplomatic Bastos quarter.",
+  "descFr": "Hôtel confortable à flanc de colline avec terrasse-jardin et accès facile au quartier diplomatique de Bastos.",
+  "tags": [
+   "Garden",
+   "Quiet"
+  ],
+  "photo": ""
+ },
+ {
+  "id": "krystal",
+  "name": "Krystal Palace",
+  "cat": "hotel",
+  "district": "Bastos",
+  "lat": 3.883,
+  "lng": 11.507,
+  "rating": 4.2,
+  "price": "$$$",
+  "desc": "Modern boutique hotel in Bastos with a lively restaurant and a rooftop bar overlooking the city.",
+  "descFr": "Hôtel boutique moderne à Bastos avec restaurant animé et bar panoramique sur la ville.",
+  "tags": [
+   "Boutique",
+   "Rooftop bar"
+  ],
+  "photo": ""
+ },
+ {
+  "id": "fleur",
+  "name": "Fleur de Lotus",
+  "cat": "hotel",
+  "district": "Bastos",
+  "lat": 3.887,
+  "lng": 11.505,
+  "rating": 4.0,
+  "price": "$$",
+  "desc": "Charming garden hotel in the embassy district — quiet yet perfectly central for diplomats and travellers.",
+  "descFr": "Hôtel-jardin charmant dans le quartier des ambassades — calme et pourtant très central.",
+  "tags": [
+   "Garden",
+   "Embassy district"
+  ],
+  "photo": "Bastos under the moon.jpg"
+ },
+ {
+  "id": "azur",
+  "name": "Azur Hôtel",
+  "cat": "hotel",
+  "district": "Centre Ville",
+  "lat": 3.862,
+  "lng": 11.522,
+  "rating": 3.9,
+  "price": "$$",
+  "desc": "Convenient city-centre hotel near Avenue Kennedy, the Central Market and the nightlife quarter.",
+  "descFr": "Hôtel pratique en centre-ville, près de l'avenue Kennedy, du Marché Central et du quartier animé.",
+  "tags": [
+   "Central",
+   "Budget-friendly"
+  ],
+  "photo": "Centre ville Yaoundé Cameroun.jpg"
+ },
+ {
+  "id": "deputes",
+  "name": "Hôtel des Députés",
+  "cat": "hotel",
+  "district": "Centre Ville",
+  "lat": 3.8635,
+  "lng": 11.5145,
+  "rating": 4.0,
+  "price": "$$",
+  "desc": "Well-located hotel beside the National Assembly and the Palais des Congrès.",
+  "descFr": "Hôtel bien situé, à côté de l'Assemblée nationale et du Palais des Congrès.",
+  "tags": [
+   "Business",
+   "Central"
+  ],
+  "photo": "Prime Minister Building, Yaoundé, Cameroon.jpg"
+ },
+ {
+  "id": "mamangando",
+  "name": "Le Foufou de Mama Ngando",
+  "cat": "restaurant",
+  "district": "Essos",
+  "lat": 3.875,
+  "lng": 11.528,
+  "rating": 4.5,
+  "price": "$$",
+  "desc": "The legendary spot for Cameroonian poisson braisé with foufou and ndolé — a true Yaoundé institution.",
+  "descFr": "Le spot mythique du poisson braisé camerounais avec foufou et ndolé — une véritable institution de Yaoundé.",
+  "tags": [
+   "Local",
+   "Seafood",
+   "Grill"
+  ],
+  "photo": "Restaurant publique, vente poisson braisé.jpg",
+  "featured": true
+ },
+ {
+  "id": "dernier",
+  "name": "Le Dernier Comique",
+  "cat": "restaurant",
+  "district": "Centre Ville",
+  "lat": 3.8665,
+  "lng": 11.518,
+  "rating": 4.3,
+  "price": "$$",
+  "desc": "Historic centre-ville bistro serving grilled meats and Cameroonian classics in a lively setting.",
+  "descFr": "Bistrot historique du centre-ville, spécialisé en viandes grillées et classiques camerounais.",
+  "tags": [
+   "Local",
+   "Grill"
+  ],
+  "photo": "Brochettes braise5.jpg"
+ },
+ {
+  "id": "chezwou",
+  "name": "Chez Wou",
+  "cat": "restaurant",
+  "district": "Centre Ville",
+  "lat": 3.8675,
+  "lng": 11.517,
+  "rating": 4.2,
+  "price": "$$",
+  "desc": "Friendly neighbourhood eatery famous for its country chops, brochettes and home-style dishes.",
+  "descFr": "Restaurant de quartier convivial, célèbre pour ses côtelettes, brochettes et plats maison.",
+  "tags": [
+   "Local",
+   "Affordable"
+  ],
+  "photo": "Ndolè à la viande, morue et crevettes.jpg"
+ },
+ {
+  "id": "vieuxlion",
+  "name": "Le Vieux Lion",
+  "cat": "restaurant",
+  "district": "Bastos",
+  "lat": 3.882,
+  "lng": 11.509,
+  "rating": 4.4,
+  "price": "$$$",
+  "desc": "Upscale Bastos grill known for its steaks, elegant terrace and craft cocktails.",
+  "descFr": "Grill haut de gamme de Bastos, réputé pour ses steaks, sa terrasse élégante et ses cocktails.",
+  "tags": [
+   "Steakhouse",
+   "Terrace",
+   "Cocktails"
+  ],
+  "photo": "Charcoal Steak.jpg"
+ },
+ {
+  "id": "diplomate",
+  "name": "Le Diplomate",
+  "cat": "restaurant",
+  "district": "Centre Ville",
+  "lat": 3.865,
+  "lng": 11.5195,
+  "rating": 4.1,
+  "price": "$$",
+  "desc": "Classic centre-ville restaurant offering European and Cameroonian favourites in an old-school dining room.",
+  "descFr": "Restaurant classique du centre-ville proposant des plats européens et camerounais dans une salle d'époque.",
+  "tags": [
+   "International"
+  ],
+  "photo": "Plats traditionnels lors d'une cérémonie.jpg"
+ },
+ {
+  "id": "chaumiere",
+  "name": "La Chaumière",
+  "cat": "restaurant",
+  "district": "Centre",
+  "lat": 3.87,
+  "lng": 11.513,
+  "rating": 4.0,
+  "price": "$$",
+  "desc": "Rustic-chic spot famous for its grilled fish and leafy garden setting.",
+  "descFr": "Adresse rustico-chic réputée pour son poisson grillé et son cadre verdoyant.",
+  "tags": [
+   "Seafood",
+   "Garden"
+  ],
+  "photo": "Poisson braisé à la façon du Cameroun, Kribi.JPG"
+ },
+ {
+  "id": "poucedor",
+  "name": "Le Pouce d'Or",
+  "cat": "restaurant",
+  "district": "Centre Ville",
+  "lat": 3.8635,
+  "lng": 11.5215,
+  "rating": 4.2,
+  "price": "$$",
+  "desc": "Beloved Chinese restaurant serving dim sum, Peking duck and Cantonese classics.",
+  "descFr": "Restaurant chinois apprécié, spécialisé en dim sum, canard laqué et classiques cantonnais.",
+  "tags": [
+   "Chinese",
+   "Dim sum"
+  ],
+  "photo": "Dim Sum Breakfast.jpg"
+ },
+ {
+  "id": "wokclub",
+  "name": "Le Wok Club",
+  "cat": "restaurant",
+  "district": "Centre Ville",
+  "lat": 3.8645,
+  "lng": 11.518,
+  "rating": 4.0,
+  "price": "$$",
+  "desc": "Modern Asian wok kitchen with noodle bowls, dumplings and bubble tea.",
+  "descFr": "Cuisine asiatique moderne au wok : bols de nouilles, raviolis et bubble tea.",
+  "tags": [
+   "Asian",
+   "Noodles"
+  ],
+  "photo": "Wok Noodles.jpg"
+ },
+ {
+  "id": "paulin",
+  "name": "Pâtisserie Paulin",
+  "cat": "restaurant",
+  "district": "Centre Ville",
+  "lat": 3.8665,
+  "lng": 11.5185,
+  "rating": 4.6,
+  "price": "$$",
+  "desc": "Yaoundé's iconic patisserie: fresh croissants, decadent cakes and great coffee — a city institution.",
+  "descFr": "La pâtisserie emblématique de Yaoundé : croissants frais, gâteaux gourmands et excellent café.",
+  "tags": [
+   "Bakery",
+   "Coffee",
+   "Breakfast"
+  ],
+  "photo": "Le Croissant French Bakery - November 2023 - Sarah Stierch 07.jpg",
+  "featured": true
+ },
+ {
+  "id": "paulinb",
+  "name": "Pâtisserie Paulin Bastos",
+  "cat": "restaurant",
+  "district": "Bastos",
+  "lat": 3.884,
+  "lng": 11.5065,
+  "rating": 4.6,
+  "price": "$$",
+  "desc": "The Bastos branch of the legendary patisserie — perfect for weekend brunch with the city's movers.",
+  "descFr": "La succursale de Bastos de la pâtisserie légendaire — idéale pour un brunch de week-end.",
+  "tags": [
+   "Bakery",
+   "Brunch"
+  ],
+  "photo": "Café du Croissant.jpg"
+ },
+ {
+  "id": "bellevue",
+  "name": "Le Bellevue",
+  "cat": "restaurant",
+  "district": "Bellevue",
+  "lat": 3.851,
+  "lng": 11.525,
+  "rating": 3.9,
+  "price": "$",
+  "desc": "Hidden gem in the Bellevue hills with simple grilled plates, cold beer and a great view over the city.",
+  "descFr": "Pépite cachée des collines de Bellevue : grillades simples, bière fraîche et belle vue sur la ville.",
+  "tags": [
+   "Local",
+   "Views",
+   "Budget"
+  ],
+  "photo": "Roasted chicken leg piece-MB20.jpg"
+ },
+ {
+  "id": "scoremvog",
+  "name": "Score Supermarché",
+  "cat": "supermarket",
+  "district": "Mvog-Ada",
+  "lat": 3.8515,
+  "lng": 11.5135,
+  "rating": 4.1,
+  "price": "$$",
+  "desc": "One of the city's largest supermarkets, stocking groceries, fresh produce and household goods.",
+  "descFr": "L'un des plus grands supermarchés de la ville : épicerie, produits frais et articles ménagers.",
+  "tags": [
+   "Groceries",
+   "Bakery"
+  ],
+  "photo": "Supermarket in recife, pernambuco, Brazil.jpg"
+ },
+ {
+  "id": "scorebastos",
+  "name": "Score Supermarché Bastos",
+  "cat": "supermarket",
+  "district": "Bastos",
+  "lat": 3.8845,
+  "lng": 11.5075,
+  "rating": 4.2,
+  "price": "$$",
+  "desc": "Well-stocked branch in Bastos with an excellent in-store bakery and deli section.",
+  "descFr": "Succursale bien achalandée à Bastos, avec excellente boulangerie et rayon traiteur.",
+  "tags": [
+   "Groceries",
+   "Deli"
+  ],
+  "photo": "Mahima Supermarket Yaoundé 2014.JPG"
+ },
+ {
+  "id": "casino",
+  "name": "Casino Supermarché",
+  "cat": "supermarket",
+  "district": "Bastos",
+  "lat": 3.8835,
+  "lng": 11.506,
+  "rating": 4.0,
+  "price": "$$",
+  "desc": "Popular French-format supermarket with imported goods, fresh bakery and a good wine aisle.",
+  "descFr": "Supermarché populaire de format français : produits importés, boulangerie fraîche et bon rayon vins.",
+  "tags": [
+   "Imported goods",
+   "Bakery"
+  ],
+  "photo": "Supermarket, Ferney-Voltaire (EB190326).jpg"
+ },
+ {
+  "id": "superette",
+  "name": "Superette du Centre",
+  "cat": "supermarket",
+  "district": "Centre Ville",
+  "lat": 3.8655,
+  "lng": 11.519,
+  "rating": 3.8,
+  "price": "$",
+  "desc": "Handy centre-ville supermarket for everyday groceries, drinks and snacks.",
+  "descFr": "Supermarché pratique du centre-ville pour l'épicerie courante, boissons et snacks.",
+  "tags": [
+   "Convenience",
+   "Central"
+  ],
+  "photo": "A grocery store in Cheung Hong Estate.jpg"
+ },
+ {
+  "id": "reunification",
+  "name": "Monument de la Réunification",
+  "cat": "attraction",
+  "district": "Centre",
+  "lat": 3.8769,
+  "lng": 11.5185,
+  "rating": 4.3,
+  "price": "$",
+  "desc": "Iconic 1970s monument celebrating Cameroonian unity, with a terrace offering panoramic city views.",
+  "descFr": "Monument emblématique des années 1970 célébrant l'unité camerounaise, avec une terrasse panoramique.",
+  "tags": [
+   "Landmark",
+   "Views"
+  ],
+  "photo": "Monument-to-National-Reunification-2014.jpg",
+  "featured": true
+ },
+ {
+  "id": "musee",
+  "name": "Musée National du Cameroun",
+  "cat": "attraction",
+  "district": "Etoudi",
+  "lat": 3.87,
+  "lng": 11.498,
+  "rating": 4.4,
+  "price": "$",
+  "desc": "Masks, sculptures and history in the former presidential palace — the country's richest museum.",
+  "descFr": "Masques, sculptures et histoire dans l'ancien palais présidentiel — le plus riche musée du pays.",
+  "tags": [
+   "Museum",
+   "History"
+  ],
+  "photo": "Musée National du Cameroun 03.JPG"
+ },
+ {
+  "id": "cathedrale",
+  "name": "Cathédrale Notre-Dame-des-Victoires",
+  "cat": "attraction",
+  "district": "Centre Ville",
+  "lat": 3.8665,
+  "lng": 11.5168,
+  "rating": 4.5,
+  "price": "$",
+  "desc": "The city's historic cathedral and one of its most recognisable landmarks, built in the 1950s.",
+  "descFr": "La cathédrale historique de la ville et l'un de ses monuments les plus reconnaissables, édifiée dans les années 1950.",
+  "tags": [
+   "Architecture",
+   "History"
+  ],
+  "photo": "Cathédrale Notre-Dame des Victoires Yaoundé Cameroun.jpg"
+ },
+ {
+  "id": "mvolye",
+  "name": "Basilique de Mvolyé",
+  "cat": "attraction",
+  "district": "Mvolyé",
+  "lat": 3.838,
+  "lng": 11.518,
+  "rating": 4.4,
+  "price": "$",
+  "desc": "Magnificent basilica on a hill south of the city, seat of the Yaoundé archdiocese with superb views.",
+  "descFr": "Magnifique basilique sur une colline au sud de la ville, siège de l'archidiocèse de Yaoundé.",
+  "tags": [
+   "Architecture",
+   "Views"
+  ],
+  "photo": "Mvolye4.jpg"
+ },
+ {
+  "id": "zoo",
+  "name": "Zoo de Mvog-Betsi",
+  "cat": "attraction",
+  "district": "Mvog-Ada",
+  "lat": 3.8505,
+  "lng": 11.5165,
+  "rating": 3.9,
+  "price": "$",
+  "desc": "Small urban zoo showcasing lions, primates, reptiles and other Cameroonian wildlife.",
+  "descFr": "Petit zoo urbain présentant lions, primates, reptiles et autres animaux du Cameroun.",
+  "tags": [
+   "Family",
+   "Wildlife"
+  ],
+  "photo": "Mvog-Betsi Zoo-Botanical Park.jpg"
+ },
+ {
+  "id": "lacnoir",
+  "name": "Lac Noir",
+  "cat": "attraction",
+  "district": "Obili",
+  "lat": 3.844,
+  "lng": 11.505,
+  "rating": 4.0,
+  "price": "$",
+  "desc": "Mysterious crater lake tucked in a lush green valley — perfect for a quiet stroll and photos.",
+  "descFr": "Mystérieux lac de cratère niché dans une vallée verdoyante — idéal pour une balade tranquille.",
+  "tags": [
+   "Nature",
+   "Lake"
+  ],
+  "photo": "Crater Lake winter pano2.jpg"
+ },
+ {
+  "id": "febevue",
+  "name": "Mont Fébé Viewpoint",
+  "cat": "attraction",
+  "district": "Mont Fébé",
+  "lat": 3.9438,
+  "lng": 11.5125,
+  "rating": 4.7,
+  "price": "$",
+  "desc": "The city's highest point, covered in eucalyptus forest with hiking trails and unforgettable sunsets.",
+  "descFr": "Le point culminant de la ville, couvert de forêt d'eucalyptus, avec sentiers et couchers de soleil inoubliables.",
+  "tags": [
+   "Nature",
+   "Hiking",
+   "Views"
+  ],
+  "photo": "Yaoundé-Mont Fébé en octobre 1972.jpg",
+  "featured": true
+ },
+ {
+  "id": "museeBened",
+  "name": "Musée Bénédictin de Mont-Fébé",
+  "cat": "attraction",
+  "district": "Mont Fébé",
+  "lat": 3.945,
+  "lng": 11.51,
+  "rating": 4.3,
+  "price": "$",
+  "desc": "Fascinating collection of traditional masks, sculptures and artefacts from across Cameroon.",
+  "descFr": "Collection fascinante de masques, sculptures et objets traditionnels venus de tout le Cameroun.",
+  "tags": [
+   "Museum",
+   "Art"
+  ],
+  "photo": "Musée des Bénédictins.jpg"
+ },
+ {
+  "id": "mefou",
+  "name": "Parc de la Mefou",
+  "cat": "attraction",
+  "district": "Nkolbisson",
+  "lat": 3.833,
+  "lng": 11.452,
+  "rating": 4.6,
+  "price": "$$",
+  "desc": "Ape sanctuary where rescued gorillas, chimpanzees and mandrills roam large forest enclosures.",
+  "descFr": "Sanctuaire de primates où gorilles, chimpanzés et mandrills évoluent dans de vastes enclos forestiers.",
+  "tags": [
+   "Wildlife",
+   "Conservation",
+   "Day trip"
+  ],
+  "photo": "Chimpanzé in Primate Reserve sanctuary Mefou.jpg",
+  "featured": true
+ },
+ {
+  "id": "congres",
+  "name": "Palais des Congrès",
+  "cat": "attraction",
+  "district": "Centre Ville",
+  "lat": 3.8655,
+  "lng": 11.516,
+  "rating": 4.0,
+  "price": "$",
+  "desc": "Modernist congress centre hosting major national and international events and exhibitions.",
+  "descFr": "Centre de congrès moderniste accueillant de grands événements et expositions nationaux et internationaux.",
+  "tags": [
+   "Events",
+   "Architecture"
+  ],
+  "photo": "Palais de congres de Yaoundé.jpg"
+ },
+ {
+  "id": "bois",
+  "name": "Bois Sainte Anastasie",
+  "cat": "attraction",
+  "district": "Centre Ville",
+  "lat": 3.869,
+  "lng": 11.52,
+  "rating": 4.2,
+  "price": "$",
+  "desc": "Tranquil green park in the city centre — great for jogging, picnics and a breath of fresh air.",
+  "descFr": "Parc vert et paisible en centre-ville — parfait pour le jogging, les pique-niques et l'air frais.",
+  "tags": [
+   "Park",
+   "Relax"
+  ],
+  "photo": "Eucalyptus Forest, Tarcutta Hills Reserve.jpg"
+ },
+ {
+  "id": "omnisport",
+  "name": "Stade Omnisport Ahmadou Ahidjo",
+  "cat": "attraction",
+  "district": "Nlongkak",
+  "lat": 3.889,
+  "lng": 11.5395,
+  "rating": 4.2,
+  "price": "$",
+  "desc": "The national stadium, home of the Indomitable Lions and host of AFCON 2021 matches.",
+  "descFr": "Le stade national, antre des Lions Indomptables et hôte des matchs de la CAN 2021.",
+  "tags": [
+   "Sports",
+   "Football"
+  ],
+  "photo": "Stade Omnisports Ahmadou Ahidjo Yaoundé 01.jpg"
+ },
+ {
+  "id": "marchecentral",
+  "name": "Marché Central",
+  "cat": "shopping",
+  "district": "Centre Ville",
+  "lat": 3.861,
+  "lng": 11.521,
+  "rating": 4.0,
+  "price": "$",
+  "desc": "The city's buzzing heart of commerce: fabrics, crafts, electronics and street food everywhere.",
+  "descFr": "Le cœur battant du commerce : tissus, artisanat, électronique et street food partout.",
+  "tags": [
+   "Market",
+   "Souvenirs",
+   "Street food"
+  ],
+  "photo": "Marché central - Central market (interior) in Yaoundé.JPG"
+ },
+ {
+  "id": "mokolo",
+  "name": "Marché Mokolo",
+  "cat": "shopping",
+  "district": "Mokolo",
+  "lat": 3.8745,
+  "lng": 11.522,
+  "rating": 4.1,
+  "price": "$",
+  "desc": "One of West Africa's biggest markets — a colourful maze where you can find almost anything.",
+  "descFr": "L'un des plus grands marchés d'Afrique de l'Ouest — un labyrinthe coloré où l'on trouve presque tout.",
+  "tags": [
+   "Market",
+   "Local experience"
+  ],
+  "photo": "Marché Mokolo à Yaoundé.jpg"
+ },
+ {
+  "id": "mfoundi",
+  "name": "Marché Mfoundi",
+  "cat": "shopping",
+  "district": "Mfoundi",
+  "lat": 3.8735,
+  "lng": 11.526,
+  "rating": 3.9,
+  "price": "$",
+  "desc": "Local produce market where farmers bring fresh fruits, vegetables and spices from the surrounding regions.",
+  "descFr": "Marché de produits frais où les fermiers apportent fruits, légumes et épices des régions voisines.",
+  "tags": [
+   "Fresh produce",
+   "Local"
+  ],
+  "photo": "Marché d'Ekounou (Yaoundé) (2).jpg"
+ },
+ {
+  "id": "village",
+  "name": "Village Artisanal",
+  "cat": "shopping",
+  "district": "Mvog-Ada",
+  "lat": 3.85,
+  "lng": 11.518,
+  "rating": 4.2,
+  "price": "$$",
+  "desc": "The place for handcrafted souvenirs: wood carvings, bronze, beads, masks and paintings.",
+  "descFr": "Le lieu des souvenirs artisanaux : sculptures sur bois, bronze, perles, masques et peintures.",
+  "tags": [
+   "Crafts",
+   "Souvenirs"
+  ],
+  "photo": "Centre international de l'artisanat de Yaoundé Artisanat (2).jpg"
+ },
+ {
+  "id": "caisse",
+  "name": "Centre Commercial de la Caisse",
+  "cat": "shopping",
+  "district": "Centre Ville",
+  "lat": 3.8685,
+  "lng": 11.5215,
+  "rating": 3.8,
+  "price": "$$",
+  "desc": "Air-conditioned shopping arcade with boutiques, banks, cafés and a supermarket.",
+  "descFr": "Galerie marchande climatisée avec boutiques, banques, cafés et supermarché.",
+  "tags": [
+   "Mall",
+   "Boutiques"
+  ],
+  "photo": "Warda centre commercial Yaounde.jpg"
+ },
+ {
+  "id": "kennedy",
+  "name": "Avenue Kennedy",
+  "cat": "shopping",
+  "district": "Centre Ville",
+  "lat": 3.8645,
+  "lng": 11.5185,
+  "rating": 3.9,
+  "price": "$",
+  "desc": "The city's liveliest shopping street, lined with boutiques, phone shops and pavement cafés.",
+  "descFr": "La rue commerçante la plus animée de la ville, bordée de boutiques, de téléphonies et de cafés.",
+  "tags": [
+   "Shopping street",
+   "Street food"
+  ],
+  "photo": "Street next to Central Market Yaoundé 2014.JPG"
+ },
+ {
+  "id": "lebloc",
+  "name": "Le Bloc",
+  "cat": "nightlife",
+  "district": "Centre Ville",
+  "lat": 3.8662,
+  "lng": 11.5208,
+  "rating": 4.2,
+  "price": "$$",
+  "desc": "Yaoundé's most legendary nightclub — DJs, dancing and a packed floor most nights of the week.",
+  "descFr": "La boîte de nuit la plus mythique de Yaoundé — DJ, danse et piste bondée presque tous les soirs.",
+  "tags": [
+   "Nightclub",
+   "Dancing"
+  ],
+  "photo": ""
+ },
+ {
+  "id": "millennium",
+  "name": "Millennium Lounge",
+  "cat": "nightlife",
+  "district": "Bastos",
+  "lat": 3.8855,
+  "lng": 11.506,
+  "rating": 4.4,
+  "price": "$$$",
+  "desc": "Elegant upscale lounge in Bastos for craft cocktails, mellow jazz and conversation into the small hours.",
+  "descFr": "Lounge chic de Bastos pour cocktails, jazz doux et conversations tardives.",
+  "tags": [
+   "Lounge",
+   "Cocktails"
+  ],
+  "photo": ""
+ },
+ {
+  "id": "planetej",
+  "name": "Planète J",
+  "cat": "nightlife",
+  "district": "Centre",
+  "lat": 3.867,
+  "lng": 11.519,
+  "rating": 4.1,
+  "price": "$$",
+  "desc": "Iconic club with live music nights, karaoke and a lively crowd from all over town.",
+  "descFr": "Club emblématique : soirées live, karaoké et une foule animée venue de toute la ville.",
+  "tags": [
+   "Nightclub",
+   "Live music"
+  ],
+  "photo": ""
+ },
+ {
+  "id": "depositaire",
+  "name": "Le Dépositaire",
+  "cat": "nightlife",
+  "district": "Centre Ville",
+  "lat": 3.8645,
+  "lng": 11.5185,
+  "rating": 4.0,
+  "price": "$",
+  "desc": "Historic neighbourhood bar where locals gather for a cold beer, good company and football on TV.",
+  "descFr": "Bar de quartier historique où l'on se retrouve pour une bière fraîche, la bonne humeur et le foot.",
+  "tags": [
+   "Bar",
+   "Local"
+  ],
+  "photo": ""
+ },
+ {
+  "id": "cocobeach",
+  "name": "Coco Beach",
+  "cat": "nightlife",
+  "district": "Bastos",
+  "lat": 3.889,
+  "lng": 11.5055,
+  "rating": 4.0,
+  "price": "$",
+  "desc": "Laid-back outdoor bar popular for afternoons in the shade and relaxed weekend evenings.",
+  "descFr": "Bar en plein air décontracté, apprécié pour ses après-midis à l'ombre et ses soirées tranquilles.",
+  "tags": [
+   "Bar",
+   "Outdoor"
+  ],
+  "photo": ""
+ },
+ {
+  "id": "belgian",
+  "name": "The Belgian Club",
+  "cat": "nightlife",
+  "district": "Bastos",
+  "lat": 3.887,
+  "lng": 11.5075,
+  "rating": 4.2,
+  "price": "$$",
+  "desc": "Long-standing social club with a leafy terrace, an international crowd and regular events.",
+  "descFr": "Cercle historique à la terrasse verdoyante, fréquentation internationale et événements réguliers.",
+  "tags": [
+   "Lounge",
+   "Terrace",
+   "Events"
+  ],
+  "photo": ""
+ },
+ {
+  "id": "sanmarco",
+  "name": "San Marco",
+  "cat": "restaurant",
+  "district": "Centre Ville",
+  "lat": 3.8655,
+  "lng": 11.5205,
+  "rating": 4.3,
+  "price": "$$",
+  "desc": "Long-running Italian restaurant serving pasta, pizza and good wine in a warm dining room.",
+  "descFr": "Restaurant italien de longue date : pâtes, pizzas et bons vins dans une salle chaleureuse.",
+  "tags": [
+   "Italian",
+   "International"
+  ],
+  "photo": "Spaghetti aglio e olio.jpg"
+ },
+ {
+  "id": "djoungolo",
+  "name": "Le Djoungolo",
+  "cat": "restaurant",
+  "district": "Centre Ville",
+  "lat": 3.8675,
+  "lng": 11.52,
+  "rating": 4.0,
+  "price": "$",
+  "desc": "Popular local spot for grilled chicken, plantains and cold beer — simple, fast and delicious.",
+  "descFr": "Adresse locale prisée : poulet grillé, plantains et bière fraîche — simple, rapide et délicieux.",
+  "tags": [
+   "Local",
+   "Grill"
+  ],
+  "photo": ""
+ },
+ {
+  "id": "fleurs",
+  "name": "Marché des Fleurs",
+  "cat": "shopping",
+  "district": "Mfandena",
+  "lat": 3.8625,
+  "lng": 11.5105,
+  "rating": 4.1,
+  "price": "$",
+  "desc": "Colourful flower market where vendors sell fresh bouquets, potted plants and decorations for every occasion.",
+  "descFr": "Marché aux fleurs coloré : bouquets frais, plantes en pot et décorations pour toutes les occasions.",
+  "tags": [
+   "Market",
+   "Local"
+  ],
+  "photo": "Fleurs, marché de Bastos, Yaoundé.jpg"
+ },
+ {
+  "id": "musarts",
+  "name": "Mus'Arts Gallery",
+  "cat": "attraction",
+  "district": "Bastos",
+  "lat": 3.886,
+  "lng": 11.505,
+  "rating": 4.3,
+  "price": "$",
+  "desc": "Contemporary Cameroonian art gallery showcasing paintings, sculpture and photography from leading local artists.",
+  "descFr": "Galerie d'art camerounais contemporain : peintures, sculptures et photographies d'artistes locaux reconnus.",
+  "tags": [
+   "Art",
+   "Museum"
+  ],
+  "photo": ""
+ }
+]
